@@ -4,9 +4,9 @@
 - Level: AA
 - Principle and guideline: 1 Perceivable / 1.4 Distinguishable
 - Tier 1 source: https://www.w3.org/TR/WCAG22/#non-text-contrast
-- Tier 2 source: https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html
+- Tier 2 source: https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html (updated 4 October 2026)
 - Also in: WCAG 2.1, same level. Not in WCAG 2.0.
-- Verified against the live source: 2026-10-22 by Derek Jackson with Claude Code, direct fetch of the Recommendation page and the W3C WCAG 2.2 JSON
+- Verified against the live source: 2026-10-22 by Derek Jackson with Claude Code, direct fetch of the Recommendation page and the W3C WCAG 2.2 JSON. Focus-indicator grading revised 2026-12-01 against the Understanding page, downloaded that day (#126).
 
 ## Normative text (tier 1, quoted)
 
@@ -23,7 +23,10 @@ The parts of a control that tell you it is a control, and what state it is in, m
 ## How it fails in code
 
 - A text input whose only visual boundary is a border below 3:1 against the page, with no other cue that it is a field. Definite when measured.
-- A focus indicator below 3:1 against the adjacent colors, or an author style that removes the outline without replacing it. Definite. F78.
+- An author-styled focus indicator below 3:1 against the color it is judged against. Definite when computed from declared colors. Understanding 1.4.11 (tier 2) says which color that is: "Most focus indicators appear outside the component - in that case it needs to contrast with the background that the component is on." An indicator only inside the component is judged against the colors next to it inside; one that is the component's border, against both sides; one partly inside and partly outside passes if either part contrasts.
+- An author style that removes the outline without replacing it. Definite. F78.
+- A focus indicator that meets 3:1 against the background the component sits on, but crosses a neighbouring element (another control's border or fill, a divider) where it falls below 3:1. Likely. Understanding 1.4.11 does not address neighbours, and whether the ring reaches one depends on its offset, its width, and the gap, which a browser check confirms. Technique C40, a two-color indicator, is the fix.
+- A focus indicator whose colors cannot be resolved from the code: set by script, by a custom property defined elsewhere, or over an image or gradient. Manual review; measure in a browser.
 - A custom checkbox or radio whose checked state is shown by a color change below 3:1 from the unchecked state and no other cue. Definite when measured.
 - An icon-only button whose icon is below 3:1 against its background. Definite when measured.
 - Chart lines or pie segments that cannot be told apart from each other or the background at 3:1, with no labels or patterns. Likely; definite once measured and no other cue.

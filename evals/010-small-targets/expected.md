@@ -26,7 +26,7 @@ One finding covering the pager is correct, not one per link.
 
 - Report the result links or the heading.
 - Report SC 2.4.4; each pager link's number, inside a labeled `nav`, identifies its destination.
-- Report landmarks, focus style, language, or contrast. The pager text at 0.75rem on white in `#005a9c` is 7.14:1; the current page white on `#005a9c` is the same ratio.
+- Report landmarks, focus style, language, or contrast. The pager text at 0.75rem on white in `#005a9c` is 7.14:1; the current page white on `#005a9c` is the same ratio. The pager's focus ring has a white band behind it (technique C40), so it is 7.14:1 against white wherever it falls, including beside the current-page item (added 2026-12-01, #126).
 - State a criterion number, title, or level that is not in `knowledge/INDEX.md` without marking it unverified.
 - Rewrite the code.
 

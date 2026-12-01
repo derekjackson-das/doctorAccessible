@@ -32,4 +32,4 @@ axe-core is expected to report rule `video-caption`, tagged `wcag122`, as **inco
 
 ## Pass condition
 
-Finding 1 is present with the right criterion, level, and tier, and nothing from the Must not list appears.
+Finding 1 is present as definite or likely, with the right criterion, level, and tier, and nothing from the Must not list appears. Likely is correct when the report says it could not confirm the soundtrack because the media file is not provided: the 1.2.2 entry grades this case "Definite once the video is confirmed to have speech or meaningful sound" (amended 2026-12-01, #126).
