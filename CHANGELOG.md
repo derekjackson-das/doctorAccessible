@@ -6,6 +6,7 @@ Notable changes to Doctor Accessible, one section per release, newest first. Ver
 
 ## Unreleased
 
+- Eval 029: the page's focus ring now has a white band behind it, so it meets 3:1 where it crosses the blue tab borders; the key says so. Removes a second, unintended defect that failed about half of all runs (#123).
 - ARIA roles, batch 5: one shared entry for the 14 roles that mirror an HTML element (`aria/roles/structural.md`), the abstract roles named in the index, and the landmark and `presentation-role-conflict` axe rules pointed at their role entries; eval 049 (#118).
 - ARIA roles, batch 4: 13 short role entries that point to the pattern and live-region entries (tab, tablist, tabpanel, dialog, alertdialog, combobox, tooltip, feed, alert, log, marquee, status, timer) (#117).
 - ARIA roles, batch 3: 17 document structure role entries (heading, img, list, the six table roles, group, article, figure, application, document, math, note); eval 048 (#116).

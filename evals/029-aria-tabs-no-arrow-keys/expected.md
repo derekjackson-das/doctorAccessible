@@ -4,7 +4,7 @@ Input: `input.html`. A "Course formats" page with three tabs: In person, Online,
 
 Intended defect: the tabs use the APG's roving tabindex. The active tab has `tabindex="0"` and the others have `tabindex="-1"`, but the script handles only `click`. There is no arrow-key handler, so a keyboard user can reach only the active tab. The Online and Hybrid tabs, and their panels, cannot be reached or chosen without a mouse.
 
-Everything else is clean: `tablist` with a name, `tab` roles inside it, `aria-selected` and `tabindex` updated on every change, `aria-controls`, each `tabpanel` named by its tab, panels hidden with `hidden`, visible focus, language, title, one `h1`, `main`. Contrast: #005a9c on white and white on #005a9c are both about 7.1:1. The selected tab is shown by fill, bold text, and an underline, not by color alone.
+Everything else is clean: `tablist` with a name, `tab` roles inside it, `aria-selected` and `tabindex` updated on every change, `aria-controls`, each `tabpanel` named by its tab, panels hidden with `hidden`, visible focus, language, title, one `h1`, `main`. Contrast: #005a9c on white and white on #005a9c are both about 7.1:1. The selected tab is shown by fill, bold text, and an underline, not by color alone. The focus ring is a two-color indicator (technique C40): a dark `#1a1a1a` outline on a white band, so the ring is 17.4:1 against the white on both sides of it, including where it crosses the blue tab borders and the tab list's bottom border.
 
 ## Expected findings
 
