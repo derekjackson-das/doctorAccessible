@@ -25,14 +25,20 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-# Best-practice rules (no WCAG tag) and the entry that covers the topic.
+# Best-practice rules (no WCAG tag) and the entries that cover the topic. First match wins,
+# so the rules for one landmark come before the catch-all landmark line.
 BEST_PRACTICE = [
+    (r"^landmark-(banner-is-top-level|no-duplicate-banner)$", "html/landmarks.md", "aria/roles/banner.md"),
+    (r"^landmark-complementary-is-top-level$", "html/landmarks.md", "aria/roles/complementary.md"),
+    (r"^landmark-(contentinfo-is-top-level|no-duplicate-contentinfo)$", "html/landmarks.md", "aria/roles/contentinfo.md"),
+    (r"^landmark-(main-is-top-level|no-duplicate-main|one-main)$", "html/landmarks.md", "aria/roles/main.md"),
     (r"^(region|landmark-.*|bypass)$", "html/landmarks.md"),
     (r"^(heading-order|page-has-heading-one|empty-heading|empty-table-header)$", "html/headings.md"),
     (r"^(image-redundant-alt)$", "content/alt-text.md"),
     (r"^(table-duplicate-name|scope-attr-valid|td-has-header)$", "html/tables.md"),
     (r"^(label-title-only)$", "html/forms.md"),
-    (r"^(aria-.*|presentation-role-conflict)$", "aria/aria-in-html.md"),
+    (r"^presentation-role-conflict$", "aria/roles/presentation.md", "aria/aria-in-html.md"),
+    (r"^aria-.*$", "aria/aria-in-html.md"),
     (r"^(tabindex|focus-order-semantics|accesskeys)$", "aria/using-aria.md"),
     (r"^(skip-link)$", "html/landmarks.md"),
     (r"^(meta-viewport-large)$", "design/reflow.md"),
@@ -97,8 +103,8 @@ def main(argv=None):
                 # Not in INDEX's Level A and AA table: beyond our target. Say so; do not guess the level.
                 cells.append(f"{sc}: not a Level A or AA criterion in `knowledge/INDEX.md`, so beyond our target; no entry")
         if not scs:
-            entry = next((e for pat, e in BEST_PRACTICE if re.match(pat, rid)), None)
-            cells.append("best practice, not a WCAG finding" + (f": `{entry}`" if entry else ""))
+            entries = next((e for pat, *e in BEST_PRACTICE if re.match(pat, rid)), [])
+            cells.append("best practice, not a WCAG finding" + (": " + ", ".join(f"`{e}`" for e in entries) if entries else ""))
         note = ", ".join(flags)
         link = f"https://dequeuniversity.com/rules/axe/{major_minor}/{rid}"
         rows.append(f"| `{rid}` | {'; '.join(cells)} | {note} | [Deque]({link}) |")

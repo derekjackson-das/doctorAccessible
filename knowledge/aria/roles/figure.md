@@ -5,7 +5,7 @@
 - Mapping (tier 2): W3C, "HTML Accessibility API Mappings 1.0", Working Draft 26 October 2026, row 3.5.42, https://www.w3.org/TR/html-aam/#el-figure
 - Practice (tier 2): ARIA Authoring Practices Guide, "Structural Roles" (no date on the page), https://www.w3.org/WAI/ARIA/apg/practices/structural-roles/
 - Reference (tier 3): MDN Web Docs, "ARIA: figure role", last modified 20 November 2026, https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/figure_role
-- Related entries: `html/images.md`, `aria/roles/img.md`, `aria/accessible-name.md`, `aria/aria-in-html.md`
+- Related entries: `html/images.md`, `aria/roles/img.md`, `aria/accessible-name.md`, `aria/aria-in-html.md`, `aria/roles/structural.md`
 - WCAG: `wcag/sc-1.1.1-non-text-content.md`
 - Verified against the live sources: 2026-11-23 by Derek Jackson with Claude Code. WAI-ARIA 1.2, ARIA in HTML, and HTML-AAM text checked against downloaded copies; APG and MDN pages read in full from downloaded copies.
 

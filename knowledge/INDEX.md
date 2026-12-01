@@ -181,7 +181,9 @@ When ARIA is needed, what each HTML element allows, and how a name is worked out
 
 ### Roles, one entry per role
 
-One entry per WAI-ARIA 1.2 role an author might write, from `aria/roles/_template.md`: what it is, the native element that provides it, what the spec asks of authors, the attributes and context it needs, where it can and cannot be used, and what an explicit role takes away. Abstract roles get no entry; authors must not use them. The remaining roles are planned in #118.
+One entry per WAI-ARIA 1.2 role an author might write, from `aria/roles/_template.md`: what it is, the native element that provides it, what the spec asks of authors, the attributes and context it needs, where it can and cannot be used, and what an explicit role takes away. The 14 roles that only mirror an HTML element share one entry, `aria/roles/structural.md`.
+
+The 12 abstract roles get no entry: `command`, `composite`, `input`, `landmark`, `range`, `roletype`, `section`, `sectionhead`, `select`, `structure`, `widget`, `window`. WAI-ARIA 1.2, section 5.3.1: "Authors MUST NOT use abstract roles in content" (W3C Rec 6 June 2023, tier 1). Browsers skip them: they use the first token in the `role` attribute that names a non-abstract role (WAI-ARIA 1.2, section 4.1), so an element carrying only an abstract role keeps the role it would have without it. Report what that breaks, under its criterion (`aria/aria-in-html.md`).
 
 | Role | Entry | Verified |
 |---|---|---|
@@ -190,15 +192,22 @@ One entry per WAI-ARIA 1.2 role an author might write, from `aria/roles/_templat
 | application | `aria/roles/application.md` | 2026-11-23 |
 | article | `aria/roles/article.md` | 2026-11-23 |
 | banner | `aria/roles/banner.md` | 2026-11-20 |
+| blockquote | `aria/roles/structural.md` | 2026-12-01 |
 | button | `aria/roles/button.md` | 2026-11-21 |
+| caption | `aria/roles/structural.md` | 2026-12-01 |
 | cell | `aria/roles/cell.md` | 2026-11-23 |
 | checkbox | `aria/roles/checkbox.md` | 2026-11-21 |
+| code | `aria/roles/structural.md` | 2026-12-01 |
 | columnheader | `aria/roles/columnheader.md` | 2026-11-23 |
 | combobox | `aria/roles/combobox.md` | 2026-11-23 |
 | complementary | `aria/roles/complementary.md` | 2026-11-20 |
 | contentinfo | `aria/roles/contentinfo.md` | 2026-11-20 |
+| definition | `aria/roles/structural.md` | 2026-12-01 |
+| deletion | `aria/roles/structural.md` | 2026-12-01 |
 | dialog | `aria/roles/dialog.md` | 2026-11-23 |
+| directory | `aria/roles/structural.md` | 2026-12-01 |
 | document | `aria/roles/document.md` | 2026-11-23 |
+| emphasis | `aria/roles/structural.md` | 2026-12-01 |
 | feed | `aria/roles/feed.md` | 2026-11-23 |
 | figure | `aria/roles/figure.md` | 2026-11-23 |
 | form | `aria/roles/form.md` | 2026-11-20 |
@@ -208,6 +217,7 @@ One entry per WAI-ARIA 1.2 role an author might write, from `aria/roles/_templat
 | group | `aria/roles/group.md` | 2026-11-23 |
 | heading | `aria/roles/heading.md` | 2026-11-23 |
 | img | `aria/roles/img.md` | 2026-11-23 |
+| insertion | `aria/roles/structural.md` | 2026-12-01 |
 | link | `aria/roles/link.md` | 2026-11-21 |
 | list | `aria/roles/list.md` | 2026-11-23 |
 | listbox | `aria/roles/listbox.md` | 2026-11-21 |
@@ -226,6 +236,7 @@ One entry per WAI-ARIA 1.2 role an author might write, from `aria/roles/_templat
 | none | `aria/roles/none.md` | 2026-11-20 |
 | note | `aria/roles/note.md` | 2026-11-23 |
 | option | `aria/roles/option.md` | 2026-11-21 |
+| paragraph | `aria/roles/structural.md` | 2026-12-01 |
 | presentation | `aria/roles/presentation.md` | 2026-11-20 |
 | progressbar | `aria/roles/progressbar.md` | 2026-11-21 |
 | radio | `aria/roles/radio.md` | 2026-11-21 |
@@ -241,12 +252,17 @@ One entry per WAI-ARIA 1.2 role an author might write, from `aria/roles/_templat
 | slider | `aria/roles/slider.md` | 2026-11-21 |
 | spinbutton | `aria/roles/spinbutton.md` | 2026-11-21 |
 | status | `aria/roles/status.md` | 2026-11-23 |
+| strong | `aria/roles/structural.md` | 2026-12-01 |
+| subscript | `aria/roles/structural.md` | 2026-12-01 |
+| superscript | `aria/roles/structural.md` | 2026-12-01 |
 | switch | `aria/roles/switch.md` | 2026-11-21 |
 | tab | `aria/roles/tab.md` | 2026-11-23 |
 | table | `aria/roles/table.md` | 2026-11-23 |
 | tablist | `aria/roles/tablist.md` | 2026-11-23 |
 | tabpanel | `aria/roles/tabpanel.md` | 2026-11-23 |
+| term | `aria/roles/structural.md` | 2026-12-01 |
 | textbox | `aria/roles/textbox.md` | 2026-11-21 |
+| time | `aria/roles/structural.md` | 2026-12-01 |
 | timer | `aria/roles/timer.md` | 2026-11-23 |
 | toolbar | `aria/roles/toolbar.md` | 2026-11-21 |
 | tooltip | `aria/roles/tooltip.md` | 2026-11-23 |
