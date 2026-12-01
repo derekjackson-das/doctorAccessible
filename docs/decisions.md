@@ -193,3 +193,15 @@ Any one of these is a reason to look again, under principle 1.
 **Why.** Numbered releases give the team and anyone learning from the repo a fixed point to refer to: "this was true in 0.1.0". The 2026-11-02 entry still holds. A version below 1.0 and a pre-release label both say "early, may change, not ready for use", which is what the repo says. A 1.0 would say the opposite, so it is not planned.
 
 **How it works.** Notable changes get a line under "Unreleased" in `CHANGELOG.md` in the pull request that makes them. A release renames that section to the new version and date. The minor number goes up for each release (0.2.0, 0.3.0); the last number is for a fix to a release already out.
+
+## 2026-12-01: a Node.js tool for page states
+
+**The choice: `tools/scan_states.js`, a Node.js tool that drives a page with Playwright and runs axe-core in each state, sits beside `tools/axe.py`. Its two packages are pinned in `tools/package.json` and installed with `npm ci --prefix tools`. It is optional.** (#106)
+
+**Why.** `axe.py` runs `@axe-core/cli`, which loads one URL and scans it. It cannot click, open a dialog, switch a tab, set a theme or a width, or wait. In the blind review of 2026-11-20, a one-page app with five tabs, two dialogs, and two themes gave the verifier one empty view to scan, and its report was nearly all code reading. A Playwright script written during that review scanned 16 states and found a violation the first-load scan could not reach. `@axe-core/cli` has no way to script steps, so the route is Playwright with axe-core injected, as the prototype did.
+
+**Why pinned with a lockfile, not `npx`.** `axe.py` gets away with `npx --yes @axe-core/cli` because it shells out to a command. This tool has to `require()` both packages, and resolving them through the npx cache is fragile. The prototype also crashed when a newer Playwright arrived without its browser. A lockfile in `tools/` gives every machine the same two versions, and the tool checks them and the browser before it starts, printing "not run" with the fix if anything is off.
+
+**What it costs.** Not a new runtime: Node.js was already needed for `npx`. The cost is `npm ci` and a one-time browser install, Chromium and its headless shell, which took 569 MB on disk on macOS on 2026-12-01. Python tools stay standard library only. `tools/install.py` never copies `tools/node_modules`. Without the install the verifier falls back to `axe.py` and its own reading, as before. The plugin build (5.4) and the simpler-install work have to account for this step.
+
+**Rejected:** `npx` with pinned packages and no lockfile (fragile resolution, above); adding steps to `axe.py` (the CLI cannot script them); making Playwright required (most pages the verifier sees are static, and the team should not need a browser download to check a form).

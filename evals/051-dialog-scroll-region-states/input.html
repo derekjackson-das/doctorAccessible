@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reading notes - Course reader</title>
+<style>
+  body { font: 16px/1.5 system-ui, sans-serif; margin: 1rem; color: #1a1a1a; background: #fff; }
+  @media (prefers-color-scheme: dark) { body { color: #f0f0f0; background: #161616; } }
+  [role="tab"][aria-selected="true"] { font-weight: 700; text-decoration: underline; }
+  .notes { max-height: 4rem; overflow: auto; border: 1px solid #767676; white-space: pre-wrap; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Reading notes</h1>
+  <div role="tablist" aria-label="Views">
+    <button type="button" role="tab" id="tab-one" aria-controls="view-one" aria-selected="true">This week</button>
+    <button type="button" role="tab" id="tab-two" aria-controls="view-two" aria-selected="false" tabindex="-1">Earlier weeks</button>
+  </div>
+  <section role="tabpanel" id="view-one" aria-labelledby="tab-one">
+    <h2>This week</h2>
+    <p>Week 12: chapters 7 and 8.</p>
+    <button type="button" id="open-dialog">Show my notes</button>
+  </section>
+  <section role="tabpanel" id="view-two" aria-labelledby="tab-two" hidden>
+    <h2>Earlier weeks</h2>
+    <details><summary>Week 11</summary><p>Chapters 5 and 6.</p></details>
+  </section>
+  <dialog id="notes-dialog" aria-labelledby="notes-heading">
+    <h2 id="notes-heading">My notes</h2>
+    <pre class="notes">Chapter 7, page 112: the argument turns on the second premise.
+Chapter 7, page 118: compare with the example in chapter 3.
+Chapter 7, page 121: the objection in the footnote is stronger than the reply.
+Chapter 8, page 130: a new term, defined on page 131.
+Chapter 8, page 134: the diagram repeats the table on page 129.
+Chapter 8, page 140: question for section: is the conclusion too strong?
+Chapter 8, page 143: the summary leaves out the second case.
+Chapter 8, page 147: read the further reading before Thursday.</pre>
+    <button type="button" id="close-dialog">Close</button>
+  </dialog>
+</main>
+<script>
+  const tabs = [...document.querySelectorAll('[role="tab"]')];
+  function select(tab) {
+    tabs.forEach(t => {
+      const on = t === tab;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+    tab.focus();
+  }
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => select(tab));
+    tab.addEventListener('keydown', e => {
+      const next = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+      if (next === undefined) return;
+      e.preventDefault();
+      select(tabs[(next + tabs.length) % tabs.length]);
+    });
+  });
+  const dialog = document.getElementById('notes-dialog');
+  document.getElementById('open-dialog').addEventListener('click', () => dialog.showModal());
+  document.getElementById('close-dialog').addEventListener('click', () => dialog.close());
+</script>
+</body>
+</html>

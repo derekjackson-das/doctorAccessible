@@ -1,0 +1,9 @@
+{
+  "name": "doctor-accessible-tools",
+  "private": true,
+  "description": "Pinned Node.js dependencies for tools/scan_states.js. Install with: npm ci --prefix tools",
+  "dependencies": {
+    "axe-core": "4.14.1",
+    "playwright": "1.64.1"
+  }
+}

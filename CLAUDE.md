@@ -95,7 +95,7 @@ Snippets with known defects and the findings a correct verifier must produce, an
 
 - **Language(s):** HTML, CSS, JavaScript as the reference target. Markdown for everything the agents read.
 - **Framework(s):** none in this repo. React is the first framework layer, over the plain-HTML reference (principle 11).
-- **Key libraries:** axe-core via `@axe-core/cli`, run through `npx` by `tools/axe.py` when a page can be loaded. First run on a machine may need `browser-driver-manager` to fetch a Chrome and ChromeDriver pair that match. Python 3 (standard library only) for the tools in `tools/` and `evals/`.
+- **Key libraries:** axe-core via `@axe-core/cli`, run through `npx` by `tools/axe.py` when a page can be loaded. First run on a machine may need `browser-driver-manager` to fetch a Chrome and ChromeDriver pair that match. Python 3 (standard library only) for the tools in `tools/` and `evals/`. Playwright and axe-core, pinned in `tools/package.json`, for `tools/scan_states.js`, the one Node.js tool, which scans the states a script reaches; it is optional, and installed with `npm ci --prefix tools` (`docs/decisions.md`, 2026-12-01).
 - **Windows:** agents get PowerShell, not Bash, so the verifier's tools list both; without a shell it cannot run axe.
 - **Runtime / deployment target:** Claude Code, cloned from GitHub. Project-level `.claude/` makes the agent and skills available on clone.
 
@@ -145,6 +145,8 @@ doctorAccessible/
 │   └── 038-spec-.../           # input.html + a11y-spec.md + expected.md, a spec deviation
 ├── tools/
 │   ├── axe.py                  # axe with the WCAG 2.2 tags, every result bucket
+│   ├── scan_states.js          # axe in each state a page reaches: views, dialogs, themes, widths (Node.js)
+│   ├── package.json            # pinned Playwright and axe-core for scan_states.js
 │   ├── readability.py          # Flesch-Kincaid grade over main content
 │   ├── build_axe_rules.py      # rebuilds knowledge/axe-rules.md
 │   ├── check_links.py          # every link and path in the library
@@ -196,6 +198,10 @@ evals/run.sh -j 4 -o <folder>
 python evals/check.py <folder>
 
 # reading level, and a check of every link and path in the library
+# axe in each state a script reaches (one-time setup: npm ci --prefix tools,
+#  then npx --prefix tools playwright install chromium)
+node tools/scan_states.js <file-or-url> <states-file.js>
+
 python tools/readability.py <file> --target 8
 python tools/check_links.py
 
