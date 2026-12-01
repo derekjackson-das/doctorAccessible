@@ -5,7 +5,7 @@
 - Mapping (tier 2): W3C, "HTML Accessibility API Mappings 1.0", Working Draft 26 October 2026, row 3.5.127, https://www.w3.org/TR/html-aam/#el-table
 - Practice (tier 2): ARIA Authoring Practices Guide, "Table Pattern" and "Structural Roles" (no date on the pages), https://www.w3.org/WAI/ARIA/apg/patterns/table/. A pattern, not a requirement.
 - Reference (tier 3): MDN Web Docs, "ARIA: table role", last modified 20 November 2026, https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/table_role
-- Related entries: `html/tables.md`, `aria/roles/row.md`, `aria/roles/rowgroup.md`, `aria/roles/cell.md`, `aria/roles/columnheader.md`, `aria/roles/rowheader.md`, `aria/roles/grid.md`, `aria/roles/presentation.md`
+- Related entries: `html/tables.md`, `aria/roles/row.md`, `aria/roles/rowgroup.md`, `aria/roles/cell.md`, `aria/roles/columnheader.md`, `aria/roles/rowheader.md`, `aria/roles/grid.md`, `aria/roles/presentation.md`, `aria/roles/structural.md`
 - WCAG: `wcag/sc-1.3.1-info-and-relationships.md`
 - Verified against the live sources: 2026-11-23 by Derek Jackson with Claude Code. WAI-ARIA 1.2, ARIA in HTML, and HTML-AAM text checked against downloaded copies; APG and MDN pages read in full from downloaded copies.
 

@@ -5,7 +5,7 @@
 - Mapping (tier 2): W3C, "HTML Accessibility API Mappings 1.0", Working Draft 26 October 2026, rows 3.5.144 (`ul`), 3.5.97 (`ol`), 3.5.91 (`menu`), 3.5.36 (`dl`), https://www.w3.org/TR/html-aam/
 - Practice (tier 2): ARIA Authoring Practices Guide, "Structural Roles" (no date on the page), https://www.w3.org/WAI/ARIA/apg/practices/structural-roles/
 - Reference (tier 3): MDN Web Docs, "ARIA: list role", last modified 12 May 2025, https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/list_role
-- Related entries: `aria/roles/listitem.md`, `aria/roles/listbox.md`, `aria/roles/menu.md`, `aria/roles/presentation.md`, `aria/aria-in-html.md`
+- Related entries: `aria/roles/listitem.md`, `aria/roles/listbox.md`, `aria/roles/menu.md`, `aria/roles/presentation.md`, `aria/aria-in-html.md`, `aria/roles/structural.md`
 - WCAG: `wcag/sc-1.3.1-info-and-relationships.md`
 - Verified against the live sources: 2026-11-23 by Derek Jackson with Claude Code. WAI-ARIA 1.2, ARIA in HTML, and HTML-AAM text checked against downloaded copies; APG and MDN pages read in full from downloaded copies.
 
