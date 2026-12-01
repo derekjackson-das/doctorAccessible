@@ -1,5 +1,28 @@
 # Tools
 
+## scan_states.js
+
+Drives a page into each state listed in a states file with Playwright, then runs axe-core on the region that state shows, with the same WCAG 2.2 tags as `axe.py` (#106). `axe.py` scans a page as first loaded; on a page with tabs, dialogs, or content a script reveals, that is one view out of many. This is the one Node.js tool; everything else in `tools/` is Python.
+
+```
+npm ci --prefix tools                           # once: the pinned packages
+npx --prefix tools playwright install chromium  # once: the browser they need
+node tools/scan_states.js page.html my-states.js [--out DIR]
+python3 -m unittest tools/test_scan_states.py
+```
+
+- **Pinned:** Playwright and axe-core, exact versions in `package.json` and `package-lock.json`. If either is missing, a version differs from the pin, or the browser is not installed, it prints `scan_states: not run:` with the reason and the command that fixes it, and exits 2. It never installs anything.
+- **States file:** a CommonJS module exporting `states`, and optionally `passes` and `notReachable`. **It is code, run with Node's full access to the machine. Run only a states file you wrote or have read.** Example: `samples/states-051.js`.
+  - `states`: in order, each `{ name, region, steps, dialogs }`. `region` is the selector to scan; `html` scans the whole document, and one `html` state per file keeps page-level rules (title, language, landmarks) in the run. `steps(page, { settle, openAll })` reaches the state from the one before. The helpers take the page: `await settle(page)` waits for the network to go quiet and then 400 ms, and `await openAll(page, '#region')` opens every `<details>` inside a selector. The tool already settles after each state's steps, so call `settle` only between steps. `dialogs: 'accept'` accepts a native `confirm` raised in that state; the default dismisses it. An `alert` is always accepted.
+  - `passes`: each `{ id, colorScheme, viewport, setup }`. The default is three: light at 1280×900, dark at 1280×900, light at 320×800. Dark comes from `prefers-color-scheme`; for a page with its own theme toggle, give the pass a `setup(page)` step that sets it.
+  - `notReachable`: `[{ name, reason }]` for states the file cannot drive, such as those behind sign-in or seeded data. They are printed, so a clean summary is not read as covering them.
+- **States chain.** States run in order within one page load per pass. If a step fails, that state is reported as an error and the rest of that pass as not reached, rather than scanned from wherever the page was left.
+- **Output:** per scan, the pass, theme, viewport, state, region, time, whether the region is visible, sideways overflow for the page and the region, the counts, and every violation and incomplete result with its targets. Native prompts are logged with their text and whether they were accepted or dismissed. One raw axe JSON file and one screenshot per scan, plus `summary.json`, go to a temporary folder outside the repository unless `--out` is given.
+- **Contrast retry:** an incomplete `color-contrast` node is scrolled into view and checked once more; the output says how many were retried and resolved.
+- **Not handled:** sign-in, zoom, text spacing, forced colors, reduced motion, and waiting on a condition other than the network going quiet (`settle`); a step that needs more waits for it itself.
+- **Not a verdict:** a clean scan covers only the states scanned, and axe finds a minority of defects there.
+- **Source:** a prototype written during a blind review on 2026-11-20, rebuilt here with the gaps in #106 closed. Checked on 2026-12-01 with Playwright 1.64.1, Chromium 156, axe-core 4.14.1: on eval 051, 12 scans and one `scrollable-region-focusable` violation, in the dialog state of each pass.
+
 ## readability.py
 
 Flesch-Kincaid Grade Level over the main content of an HTML, Markdown, or text file (roadmap 4.7). Standard library only.

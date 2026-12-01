@@ -6,6 +6,7 @@ Notable changes to Doctor Accessible, one section per release, newest first. Ver
 
 ## Unreleased
 
+- New `tools/scan_states.js`: drives a page into each state (a tab, an open dialog, a theme, a width) with Playwright and runs axe there, for what `tools/axe.py` cannot reach on first load. Optional, with pinned versions; the verifier uses it when a page has such states. Eval 051 (#106).
 - Focus-ring grading: the SC 1.4.11 entry now grades a ring by the background its component sits on (definite), a ring that only crosses a neighbouring control (likely), and colors the code cannot resolve (manual review); the verifier uses and quotes the entry's grade instead of its own. Eval 050 (#126).
 - Eval 029: the page's focus ring now has a white band behind it, so it meets 3:1 where it crosses the blue tab borders; the key says so. Removes a second, unintended defect that failed about half of all runs (#123).
 - ARIA roles, batch 5: one shared entry for the 14 roles that mirror an HTML element (`aria/roles/structural.md`), the abstract roles named in the index, and the landmark and `presentation-role-conflict` axe rules pointed at their role entries; eval 049 (#118).

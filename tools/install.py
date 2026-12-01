@@ -41,7 +41,7 @@ LIBRARY_FILES = ["docs/content-standards.md", "docs/principles.md"]
 SPEC_TEMPLATE = "templates/a11y-spec.md"
 SPEC_NAME = "a11y-spec.md"
 MANIFEST_NAME = ".doctor-accessible.json"
-IGNORE = {"__pycache__", ".DS_Store", "settings.local.json"}  # local machine files, never shared
+IGNORE = {"__pycache__", ".DS_Store", "settings.local.json", "node_modules"}  # local machine files, never shared
 
 
 class InstallError(Exception):
