@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Study spaces – Campus Libraries</title>
+<style>
+  body { font: 1rem/1.5 system-ui, sans-serif; margin: 0; color: #1a1a1a; background: #fff; }
+  header, main, footer { padding: 1rem; }
+  header { border-bottom: 1px solid #767676; }
+  footer { border-top: 1px solid #767676; }
+  a { color: #0b4f9c; }
+  .filters { display: flex; flex-wrap: wrap; gap: 0.125rem; margin: 0 0 1rem; padding: 0; list-style: none; }
+  .filters button { font: inherit; padding: 0.5rem 1rem; border: 0; background: #005a9c; color: #fff; }
+  .filters button[aria-pressed="true"] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.25em; font-weight: 700; }
+  :focus-visible { outline: 3px solid #1a1a1a; outline-offset: 2px; }
+</style>
+</head>
+<body>
+<header>
+  <p><a href="/">Campus Libraries</a></p>
+</header>
+<main>
+  <h1>Study spaces</h1>
+  <p>Show spaces in:</p>
+  <ul class="filters">
+    <li><button type="button" aria-pressed="true">All libraries</button></li>
+    <li><button type="button" aria-pressed="false">Science</button></li>
+    <li><button type="button" aria-pressed="false">Law</button></li>
+    <li><button type="button" aria-pressed="false">Music</button></li>
+  </ul>
+  <ul>
+    <li>Room 204, Science Library: six seats, whiteboard.</li>
+    <li>Room 3B, Law Library: four seats, screen.</li>
+    <li>Practice room 1, Music Library: piano, two seats.</li>
+  </ul>
+</main>
+<footer>
+  <p><a href="/contact">Contact the library</a></p>
+</footer>
+<script>
+  document.querySelectorAll('.filters button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      document.querySelectorAll('.filters button').forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); });
+    });
+  });
+</script>
+</body>
+</html>

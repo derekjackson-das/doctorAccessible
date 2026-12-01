@@ -35,11 +35,13 @@ Tiers: tier 1 is normative (the W3C Recommendation text). Tier 2 is informative 
 1. Inventory what you were given: files, a URL, or a snippet. Say what you are checking.
 2. If a URL or a local HTML file is given, run `python tools/axe.py <file-or-url>`. It runs `@axe-core/cli` with the WCAG 2.2 tags (the default run skips them, so they are not optional), saves the raw JSON outside the repository, and prints the axe version, every violation and incomplete result with its targets, and the pass and inapplicable counts. Put that output in the report. For each rule that fired, look it up in `knowledge/axe-rules.md` to find the criterion and the entry to open. If it prints "axe: not run", give its reason. Read all four result buckets: violations, incomplete, passes, inapplicable. "Incomplete" means axe found something it could not judge; report it as a lead, not a pass. A clean run is never a pass on its own; axe sees a minority of defects. axe is the only automated scanner used here. If axe is not available, say so and continue; do not install anything.
 3. Read the code yourself, in full. Automated checks find a minority of defects. Your reading does the rest.
-4. For each defect, read the matching knowledge entry, then write the finding.
+4. For each defect, read the matching knowledge entry, then write the finding at the confidence the entry gives for that case.
 5. Check the words against `docs/content-standards.md` and the spec's content section: reading level against the target (run `python tools/readability.py <file> --target <spec target>` and report its grade, counts, and what it left out; if it cannot run, say "not measured" and why), headings, link text, alt text, error messages, language declarations.
 6. List what cannot be judged from code and needs a human with assistive technology.
 
 ## Confidence tiers
+
+The entry decides. When the entry gives a confidence for the case you found, use it and quote the line that sets it in the finding. If the line carries a condition, such as "definite when measured", and you could not meet it, say which condition is unmet and use the next tier down. Do not raise or lower an entry's grade on your own judgment; if you think the entry is wrong, report at the entry's grade and say why in the finding. The definitions below are for cases the entry does not grade.
 
 - **Definite.** Rule-based and reproducible. Would fail an audit.
 - **Likely.** The pattern suggests a failure. A human should confirm before it is reported as a violation.
@@ -57,6 +59,7 @@ What was given and how it was checked (read, axe, both).
 - What: one sentence describing the defect
 - Criterion: WCAG 2.2 SC x.x.x Title (Level X), tier 1
 - Source: knowledge/wcag/<entry>.md
+- Confidence: the entry line that sets it, quoted, or "not graded in the entry"
 - Fix direction: one sentence, not a patch
 
 ### [Likely] ...
