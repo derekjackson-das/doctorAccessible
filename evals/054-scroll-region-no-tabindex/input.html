@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Submission 3 results - Course reader</title>
+<style>
+  body { font: 16px/1.5 system-ui, sans-serif; margin: 1rem; color: #1a1a1a; background: #fff; }
+  a { color: #0b4f9c; }
+  .log { max-height: 10rem; overflow: auto; margin: 0 0 1rem; padding: 0.5rem; border: 1px solid #767676; background: #f4f4f4; white-space: pre-wrap; }
+</style>
+</head>
+<body>
+<header><p><a href="#">Course reader</a></p></header>
+<main>
+  <h1>Submission 3 results</h1>
+  <p>Your code passed 18 of 20 tests. The two failures are marked FAIL in the output below.</p>
+  <h2 id="output-heading">Test output</h2>
+  <pre class="log">
+PASS  parse_date handles ISO dates
+PASS  parse_date handles empty input
+PASS  parse_date rejects 31 February
+PASS  week_of returns 1 for the first Monday
+PASS  week_of returns 52 for 28 December
+FAIL  week_of returns 1 for 1 January
+      expected 1, got 53
+PASS  due_soon is true within 48 hours
+PASS  due_soon is false after the deadline
+PASS  late_penalty is 0 on time
+PASS  late_penalty is 10 one day late
+PASS  late_penalty caps at 50
+PASS  format_due uses Eastern time
+FAIL  format_due shows "noon" for 12:00
+      expected "noon", got "12:00 pm"
+PASS  format_due shows "midnight" for 00:00
+PASS  sort_deadlines orders by date
+PASS  sort_deadlines keeps ties in input order
+PASS  summary counts late items
+PASS  summary counts missing items
+PASS  export writes one line per item
+PASS  export escapes commas
+  </pre>
+  <p><a href="#">Download the full output</a></p>
+  <form>
+    <button type="submit">Resubmit</button>
+  </form>
+</main>
+<footer><p><a href="#">Help with the course reader</a></p></footer>
+</body>
+</html>
