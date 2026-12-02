@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notification settings - Course reader</title>
+<style>
+  body { font: 16px/1.5 system-ui, sans-serif; margin: 1rem; color: #1a1a1a; background: #fff; }
+  a { color: #0b4f9c; }
+  fieldset { border: 1px solid #767676; margin: 0 0 1rem; }
+  .saved { font-weight: 700; }
+</style>
+</head>
+<body>
+<header><p><a href="#">Course reader</a></p></header>
+<main>
+  <h1>Notification settings</h1>
+  <form id="settings">
+    <fieldset>
+      <legend>Email me when</legend>
+      <p><input type="checkbox" id="n-graded" checked> <label for="n-graded">an assignment is graded</label></p>
+      <p><input type="checkbox" id="n-due"> <label for="n-due">a deadline is a day away</label></p>
+      <p><input type="checkbox" id="n-post"> <label for="n-post">the instructor posts an announcement</label></p>
+    </fieldset>
+    <button type="submit">Save settings</button>
+    <p id="save-status" class="saved" role="status" hidden></p>
+  </form>
+</main>
+<footer><p><a href="#">Help with the course reader</a></p></footer>
+<script>
+  document.getElementById('settings').addEventListener('submit', function (event) {
+    event.preventDefault();
+    var status = document.getElementById('save-status');
+    status.hidden = false;
+    status.textContent = 'Settings saved.';
+  });
+</script>
+</body>
+</html>
