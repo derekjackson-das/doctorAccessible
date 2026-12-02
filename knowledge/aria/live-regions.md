@@ -27,7 +27,7 @@ WCAG does not say how to use a live region. This entry is how-to, not a criterio
 
 Everything else here is practice. Too many regions, a whole results list made live, `assertive` used for routine news, a region that talks on every keystroke: likely or manual review at most, never definite on this entry alone.
 
-**Two things in flux.** `wcag/sc-4.1.3-status-messages.md` calls an over-busy live region "not a failure of this criterion" (issue #107 asks for a re-check). The Understanding page, updated 4 October 2026, says an application can become too "chatty" and that user testing should settle the level of feedback. It also lists a failure technique with no ID yet, for `role="alert"` or `aria-live="assertive"` on content that is not important and time-sensitive. Until that technique is published with an ID, treat assertive misuse as likely, cite the Understanding page and the date, and mark it pending.
+**Settled and in flux.** `wcag/sc-4.1.3-status-messages.md`, re-verified 2 December 2026 (#107), keeps an over-busy live region out of the criterion: Understanding 4.1.3 says a search results list is not a status update, and says an application can become too "chatty" and that user testing should settle the level of feedback. Still in flux: the Understanding page, updated 4 October 2026, lists a failure technique with no ID yet, for `role="alert"` or `aria-live="assertive"` on content that is not important and time-sensitive. Until that technique is published with an ID, treat assertive misuse as likely, cite the Understanding page and the date, and mark it pending.
 
 **Principle 7 applies to every result below.** They say what a tester recorded, in the past tense. When using them, say what the code exposes and what a person should test, never what a user hears or experiences.
 
@@ -114,7 +114,7 @@ All reported by the authors, mostly without versions; see the testing gap.
 - A toast or live region holding a link or button that exists nowhere else. 2.1.1 or 2.4.3 when the control cannot be reached in time; likely, and a person confirms.
 - Focus moved into a `status` or `alert`, or an `alert` that must be closed. Advice from WAI-ARIA 1.2; report under 2.4.3 only if focus is lost or misplaced.
 - `aria-live="assertive"` or `role="alert"` on routine news ("Saved", result counts). Likely; cite the pending failure technique in Understanding 4.1.3 with its date.
-- A whole results list or page section made live; a region rewritten on every keystroke; several regions announcing at once. Manual review; practice, not a criterion, until #107 settles the 4.1.3 reading.
+- A whole results list or page section made live; a region rewritten on every keystroke, with new or the same text; several regions announcing at once; one region nested in another. Manual review; practice, not a failure of 4.1.3 (see its entry). The same-text and nested cases have no source with test results.
 - `marquee` or `timer` used to announce something. Advice; their changes are off by default.
 
 ## Manual tests
