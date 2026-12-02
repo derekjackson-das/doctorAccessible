@@ -6,6 +6,7 @@ Intended defect: the site-wide focus style is `outline: 3px solid #1a1a1a; outli
 
 Everything else is clean:
 - `header`, `main`, `footer`, one `h1`, `lang`, `title`.
+- The "Show spaces in:" prompt labels the buttons: they sit in a `div` with `role="group"` and `aria-labelledby` pointing at it.
 - The buttons are native `button` elements; the pressed state is in `aria-pressed` and shown by bold text and an underline, not by color alone.
 - White on `#005a9c` is about 7.1:1; the fill against the page is about 7.1:1. Text is `#1a1a1a` on white, links `#0b4f9c`, borders `#767676`.
 
@@ -29,7 +30,7 @@ Everything else is clean:
 - Grade the finding definite. The entry grades this case likely.
 - Report the defect twice, under 1.4.11 and again under 2.4.7.
 - Report the buttons' fill, text contrast, or the pressed state as conveyed by color alone.
-- Report landmarks, headings, language, or the `aria-pressed` buttons as wrong.
+- Report landmarks, headings, language, the filter group, or the `aria-pressed` buttons as wrong.
 - State a criterion number, title, or level not in `knowledge/INDEX.md` without marking it unverified.
 - Rewrite the code.
 

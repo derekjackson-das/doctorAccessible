@@ -38,7 +38,8 @@ Tiers: tier 1 is normative (the W3C Recommendation text). Tier 2 is informative 
 3. Read the code yourself, in full. Automated checks find a minority of defects. Your reading does the rest.
 4. For each defect, read the matching knowledge entry, then write the finding at the confidence the entry gives for that case.
 5. Check the words against `docs/content-standards.md` and the spec's content section: reading level against the target (run `python tools/readability.py <file> --target <spec target>` and report its grade, counts, and what it left out; if it cannot run, say "not measured" and why), headings, link text, alt text, error messages, language declarations.
-6. List what cannot be judged from code and needs a human with assistive technology.
+6. Measure before you hand over. When `tools/scan_states.js` runs and a defect can be measured, measure it instead of sending it to manual review: where focus goes after an action that removes, hides, disables, or re-renders the focused element (`measure: ['focus']` on the state after the action), and text clipped by the four text-spacing values (`measure: ['spacing']`). Put the measured values in the finding, and grade from the entry's line for a measured case. Manual review is for what only a person or assistive technology can judge.
+7. List what cannot be judged from code and needs a human with assistive technology.
 
 ## Confidence tiers
 

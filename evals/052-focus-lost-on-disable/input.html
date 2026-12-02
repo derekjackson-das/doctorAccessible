@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 12 response - Course reader</title>
+<style>
+  body { font: 16px/1.5 system-ui, sans-serif; margin: 1rem; color: #1a1a1a; background: #fff; }
+  label { display: block; font-weight: 600; margin-bottom: 0.25rem; }
+  textarea { width: 100%; max-width: 40rem; min-height: 8rem; font: inherit; border: 1px solid #767676; }
+  button { font: inherit; padding: 0.5rem 1rem; margin-top: 0.75rem; background: #fff; color: #1a1a1a; border: 2px solid #1a1a1a; }
+  button:focus-visible { outline: 3px solid #0b4f9c; outline-offset: 2px; }
+  button:disabled { color: #595959; border-color: #767676; }
+  a { color: #0b4f9c; }
+</style>
+</head>
+<body>
+<header><p><a href="#">Course reader</a></p></header>
+<main>
+  <h1>Week 12 response</h1>
+  <p>Write about 200 words on chapters 7 and 8. Your draft is kept until you submit it.</p>
+  <form id="response-form">
+    <label for="response">Your response</label>
+    <textarea id="response" name="response"></textarea>
+    <button type="button" id="save">Save draft</button>
+    <button type="submit" id="submit">Submit response</button>
+    <p id="save-status" role="status"></p>
+  </form>
+</main>
+<footer><p><a href="#">Help with the course reader</a></p></footer>
+<script>
+  const response = document.getElementById('response');
+  const save = document.getElementById('save');
+  const status = document.getElementById('save-status');
+  save.addEventListener('click', () => {
+    localStorage.setItem('week12-draft', response.value);
+    save.disabled = true;
+    status.textContent = 'Draft saved.';
+  });
+  response.addEventListener('input', () => {
+    save.disabled = false;
+    status.textContent = '';
+  });
+  document.getElementById('response-form').addEventListener('submit', e => {
+    e.preventDefault();
+    status.textContent = 'Response submitted.';
+  });
+</script>
+</body>
+</html>

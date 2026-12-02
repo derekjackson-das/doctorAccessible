@@ -6,6 +6,8 @@ Notable changes to Doctor Accessible, one section per release, newest first. Ver
 
 ## Unreleased
 
+- Measured checks: `tools/scan_states.js` can measure where focus goes after an action and apply the SC 1.4.12 text spacing to find clipped text; the verifier measures before it sends either case to manual review. The SC 2.4.3 entry gains the lost-focus case (likely; definite only when a Tab then breaks the order). Evals 052 and 053 (#104, #105).
+- Eval 050: the "Show spaces in:" prompt is now tied to the filter buttons with `role="group"` and `aria-labelledby`, and the key says so. Removes a second, unintended SC 1.3.1 defect that appeared in three of four regression runs.
 - New `tools/scan_states.js`: drives a page into each state (a tab, an open dialog, a theme, a width) with Playwright and runs axe there, for what `tools/axe.py` cannot reach on first load. Optional, with pinned versions; the verifier uses it when a page has such states. Eval 051 (#106).
 - Focus-ring grading: the SC 1.4.11 entry now grades a ring by the background its component sits on (definite), a ring that only crosses a neighbouring control (likely), and colors the code cannot resolve (manual review); the verifier uses and quotes the entry's grade instead of its own. Eval 050 (#126).
 - Eval 029: the page's focus ring now has a white band behind it, so it meets 3:1 where it crosses the blue tab borders; the key says so. Removes a second, unintended defect that failed about half of all runs (#123).

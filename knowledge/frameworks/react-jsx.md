@@ -28,7 +28,7 @@ A component may render more than once on a page, and IDs must be unique, so Reac
 - **Where focus should go** after a dialog opens or closes, or content appears, is `wcag/sc-2.4.3-focus-order.md` and the `aria/patterns/` entry, not React.
 - **React destroys and rebuilds DOM nodes** when a different component type renders at the same position, or when a `key` changes (Preserving and Resetting State). A focused element that is destroyed takes focus with it.
 - **A component defined inside another component** is a new component type on every render, so its whole subtree, inputs included, is rebuilt each time the parent re-renders (Preserving and Resetting State: "don't nest component definitions"). In a field whose `onChange` sets the parent's state, that is every keystroke: the input is replaced and focus is lost. The fix is to declare the component at the top level.
-- **Removing the focused item**, such as a list row whose delete button was pressed, leaves focus nowhere unless the code moves it. Where it should go is a design decision (`wcag/sc-2.4.3-focus-order.md`).
+- **Removing the focused item**, such as a list row whose delete button was pressed, leaves focus nowhere unless the code moves it. The case, its grade, and the usual fixes are in `wcag/sc-2.4.3-focus-order.md` ("Focus lost"); it is the same in plain JavaScript. What React adds is the ways it happens: the re-render cases above.
 
 ## Events: `onChange` fires on every change
 
