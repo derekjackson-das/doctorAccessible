@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Choose a section - Course registration</title>
+<style>
+  body { font: 16px/1.5 system-ui, sans-serif; margin: 1rem; color: #1a1a1a; background: #fff; }
+  a { color: #0b4f9c; }
+  .layout { display: grid; grid-template-columns: minmax(12rem, 1fr) 2fr; gap: 2rem; }
+  @media (max-width: 40rem) { .layout { grid-template-columns: 1fr; } }
+  .sections { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+  .section { display: block; width: 100%; text-align: left; font: inherit; color: #1a1a1a;
+             background: #fff; border: 0; padding: 0.75rem; cursor: pointer; }
+  .section .when { display: block; font-size: 0.875rem; }
+  .section.is-selected { background: #eef3fb; }
+  .section:focus-visible { outline: 2px solid #0b4f9c; outline-offset: 2px; }
+  dl { margin: 0; }
+  dt { font-weight: 600; }
+  dd { margin: 0 0 0.75rem; }
+</style>
+</head>
+<body>
+<header><p><a href="#">Course registration</a></p></header>
+<main>
+  <h1>Choose a section of HIST 120</h1>
+  <p>Pick the section that fits your week. Its details show beside the list.</p>
+  <div class="layout">
+    <ul class="sections">
+      <li><button type="button" class="section is-selected" data-id="1">Section 1 <span class="when">Mon and Wed, 9 am</span></button></li>
+      <li><button type="button" class="section" data-id="2">Section 2 <span class="when">Mon and Wed, 1 pm</span></button></li>
+      <li><button type="button" class="section" data-id="3">Section 3 <span class="when">Tue and Thu, 10:30 am</span></button></li>
+      <li><button type="button" class="section" data-id="4">Section 4 <span class="when">Fri, 2 pm</span></button></li>
+    </ul>
+    <section aria-labelledby="detail-heading">
+      <h2 id="detail-heading">Section 1</h2>
+      <dl id="detail"></dl>
+      <p><a href="#">Register for this section</a></p>
+    </section>
+  </div>
+</main>
+<footer><p><a href="#">Help with registration</a></p></footer>
+<script>
+  const details = {
+    1: { when: 'Monday and Wednesday, 9 to 10:15 am', where: 'Robinson Hall 105', leader: 'Dana Okafor', seats: '6 of 20 open' },
+    2: { when: 'Monday and Wednesday, 1 to 2:15 pm', where: 'Robinson Hall 105', leader: 'Dana Okafor', seats: '2 of 20 open' },
+    3: { when: 'Tuesday and Thursday, 10:30 to 11:45 am', where: 'Sever Hall 202', leader: 'Luis Ferreira', seats: '11 of 20 open' },
+    4: { when: 'Friday, 2 to 4:30 pm', where: 'Sever Hall 202', leader: 'Luis Ferreira', seats: '15 of 20 open' }
+  };
+  const heading = document.getElementById('detail-heading');
+  const list = document.getElementById('detail');
+  function show(id) {
+    const d = details[id];
+    heading.textContent = 'Section ' + id;
+    list.innerHTML = '<dt>When</dt><dd>' + d.when + '</dd><dt>Where</dt><dd>' + d.where +
+      '</dd><dt>Section leader</dt><dd>' + d.leader + '</dd><dt>Seats</dt><dd>' + d.seats + '</dd>';
+  }
+  document.querySelectorAll('.section').forEach(function (button) {
+    button.addEventListener('click', function () {
+      document.querySelectorAll('.section').forEach(function (b) { b.classList.remove('is-selected'); });
+      button.classList.add('is-selected');
+      show(button.dataset.id);
+    });
+  });
+  show(1);
+</script>
+</body>
+</html>

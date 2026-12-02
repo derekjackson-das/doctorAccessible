@@ -25,6 +25,7 @@ Every interactive thing on the page must tell assistive technology three things:
 - A link whose only content is an image with empty or missing alt text. Definite.
 - A clickable `div` or `span` acting as a button or link with no role. Definite.
 - A custom checkbox, toggle, tab, or expandable region that changes state visually without exposing that state (`aria-checked`, `aria-pressed`, `aria-selected`, `aria-expanded`). Definite when the state is user-settable.
+- An item in a list shown as selected or current by style alone, such as a highlighted card whose detail shows beside the list, with no `aria-current`, `aria-selected`, or `aria-pressed`. Definite when the person sets it by choosing the item, as in the line above. Which attribute fits which build is in `patterns/master-detail.md`; a wrong choice among them is advice there, not a finding here.
 - A placeholder as the only label. A name may be computed from it, but the text disappears on input and the pattern also touches SC 3.3.2. Report as likely and cross-reference 3.3.2 (`wcag/sc-3.3.2-labels-or-instructions.md`).
 - An element with a role whose name is present but meaningless, such as "button" or "click here". Manual review; the name exists, so this criterion is met, but SC 2.4.4 or 2.4.6 may not be (`wcag/sc-2.4.4-link-purpose-in-context.md`, `wcag/sc-2.4.6-headings-and-labels.md`).
 
