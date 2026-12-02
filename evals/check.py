@@ -1,7 +1,7 @@
 """Grade verifier reports from evals/run.sh against each eval's expected.md (roadmap 4.4).
 
 Usage, from the repo root:
-    python evals/check.py <reports-dir> [--no-judge] [-j 4]
+    python3 evals/check.py <reports-dir> [--no-judge] [-j 4]
 
 Two checks per eval; both must pass.
 

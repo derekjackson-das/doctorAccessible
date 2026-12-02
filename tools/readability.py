@@ -1,7 +1,7 @@
 """Flesch-Kincaid Grade Level over the main content of an HTML, Markdown, or text file.
 
 Usage:
-    python tools/readability.py <file> [--target 8]
+    python3 tools/readability.py <file> [--target 8]
 
 The formula is the recalculated Flesch formula for grade level in
 Kincaid, Fishburne, Rogers, and Chissom, "Derivation of New Readability Formulas

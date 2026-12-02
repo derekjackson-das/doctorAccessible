@@ -1,7 +1,7 @@
 """Run axe on a page with the WCAG 2.2 tags and print every result bucket.
 
 Usage:
-    python tools/axe.py <file-or-url> [--out-dir DIR]
+    python3 tools/axe.py <file-or-url> [--out-dir DIR]
 
 Runs `npx --yes @axe-core/cli <url> --tags wcag2a,wcag2aa,wcag21a,wcag21aa,wcag22aa --stdout`.
 The default axe run skips rules tagged for WCAG 2.2, so the tags are always passed
@@ -14,6 +14,10 @@ its report. A clean run is not a pass (.claude/agents/verifier.md).
 Setup problems it handles:
 - No `npx`: prints "axe: not run" with the reason and exits 2. Set DOCTOR_A11Y_NODE_DIR
   to a folder holding npx if Node.js is installed somewhere not on PATH.
+- A local file that loads CSS or JavaScript from a root-relative path (`/static/app.css`)
+  is scanned over `file://`, where that path points at the root of the disk, so the page
+  is scanned unstyled and without its scripts. The script prints a warning naming the
+  assets and suggests serving the folder and scanning the URL.
 - On Windows, the paths `npx browser-driver-manager install chrome` writes to
   ~/.browser-driver-manager/.env can be read back wrongly by axe (a `\\r` in a user
   folder name becomes a line break). This script reads that file itself and passes
@@ -22,6 +26,7 @@ Setup problems it handles:
 
 import argparse
 import datetime
+import html.parser
 import json
 import os
 import pathlib
@@ -31,6 +36,7 @@ import subprocess
 import sys
 import tempfile
 import time
+import urllib.parse
 
 TAGS = "wcag2a,wcag2aa,wcag21a,wcag21aa,wcag22aa"
 
@@ -73,6 +79,74 @@ def to_url(target):
     return pathlib.Path(target).resolve().as_uri()
 
 
+def raw_name(target):
+    """A name for the raw JSON. A URL gives its host, port, and last path part, so two
+    servers on one host are told apart; an eval's input.html gives its folder name."""
+    if re.match(r"^[a-z]+://", target, re.I) and not target.lower().startswith("file:"):
+        u = urllib.parse.urlparse(target)
+        parts = [u.hostname or "page"]
+        if u.port:
+            parts.append(str(u.port))
+        last = [p for p in u.path.split("/") if p]
+        if last:
+            parts.append(pathlib.PurePosixPath(last[-1]).stem or last[-1])
+        name = "-".join(parts)
+    else:
+        if target.lower().startswith("file:"):
+            target = urllib.parse.unquote(urllib.parse.urlparse(target).path)
+        t = pathlib.Path(target)
+        name = t.parent.name if t.stem in ("input", "index") and t.parent.name else (t.stem or "page")
+    return re.sub(r"[^A-Za-z0-9._-]+", "-", name).strip("-") or "page"
+
+
+class _Assets(html.parser.HTMLParser):
+    """Collects stylesheets and scripts loaded from a root-relative path."""
+
+    def __init__(self):
+        super().__init__()
+        self.found = []
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if tag == "link" and "stylesheet" in (a.get("rel") or "").lower().split():
+            ref = a.get("href")
+        elif tag == "script":
+            ref = a.get("src")
+        else:
+            return
+        if ref and ref.startswith("/") and not ref.startswith("//"):
+            self.found.append(ref)
+
+
+def root_relative_assets(source):
+    """The root-relative stylesheet and script paths in an HTML string."""
+    p = _Assets()
+    p.feed(source)
+    return p.found
+
+
+def file_warning(url):
+    """The warning for a file:// page that loads root-relative assets, or None."""
+    if not url.lower().startswith("file:"):
+        return None
+    path = urllib.parse.unquote(urllib.parse.urlparse(url).path)
+    if os.name == "nt" and re.match(r"^/[A-Za-z]:", path):
+        path = path[1:]
+    try:
+        with open(path, encoding="utf-8", errors="replace") as f:
+            assets = root_relative_assets(f.read())
+    except OSError:
+        return None
+    if not assets:
+        return None
+    shown = ", ".join(assets[:5]) + (f", and {len(assets) - 5} more" if len(assets) > 5 else "")
+    return (f"warning: this file loads {len(assets)} stylesheet(s) or script(s) from a root-relative "
+            f"path ({shown}). Over file:// that path points at the root of the disk, so they did not "
+            "load: the page was scanned unstyled and without its scripts, and results that depend "
+            "on them (contrast, target size, anything a script builds) are not valid. Serve the "
+            "folder (for example `python3 -m http.server` in the site's root) and scan the URL.")
+
+
 def brief(result):
     return {
         "id": result.get("id"),
@@ -98,6 +172,7 @@ def main(argv=None):
               "set DOCTOR_A11Y_NODE_DIR if it is installed elsewhere)")
         return 2
     url = to_url(args.target)
+    warning = file_warning(url)
     cmd = [npx, "--yes", "@axe-core/cli", url, "--tags", TAGS, "--stdout"] + driver_flags()
     env = dict(os.environ)
     env["PATH"] = os.path.dirname(npx) + os.pathsep + env.get("PATH", "")  # npx needs node beside it
@@ -140,9 +215,7 @@ def main(argv=None):
 
     os.makedirs(args.out_dir, exist_ok=True)
     stamp = datetime.datetime.now().strftime("%Y%m%d-%H%M%S")
-    t = pathlib.Path(args.target)
-    name = t.parent.name if t.stem in ('input', 'index') and t.parent.name else (t.stem or 'page')
-    raw_path = os.path.join(args.out_dir, f"{name}-{stamp}.json")
+    raw_path = os.path.join(args.out_dir, f"{raw_name(args.target)}-{stamp}.json")
     with open(raw_path, "w", encoding="utf-8") as f:
         json.dump(data, f, indent=2)
 
@@ -152,6 +225,8 @@ def main(argv=None):
     print(f"axe-core {engine.get('version', '?')} via @axe-core/cli ({runner.get('name', '?')}), tags {TAGS}")
     print(f"page: {r.get('url', url)}")
     print(f"raw JSON: {raw_path}")
+    if warning:
+        print(f"\n{warning}")
     for bucket in ("violations", "incomplete"):
         items = r.get(bucket, [])
         print(f"\n{bucket}: {len(items)}")

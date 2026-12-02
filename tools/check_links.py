@@ -1,7 +1,7 @@
 """Check every link and every repo path named in the library's Markdown.
 
 Usage, from the repo root:
-    python tools/check_links.py [--no-web]
+    python3 tools/check_links.py [--no-web]
 
 Scans the Markdown in knowledge/, .claude/, docs/, templates/, evals/*/expected.md, and
 the top-level README.md, CONTRIBUTING.md, and CLAUDE.md. Two checks:
