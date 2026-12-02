@@ -16,6 +16,12 @@
 // A states file is JavaScript run with Node's full access to this machine. Run only a
 // states file you wrote or have read. See tools/README.md for its format.
 //
+// A state can also ask for measurements (measure: ['focus', 'spacing']):
+//   focus    where focus is after the state's steps, the last element that had it, and
+//            where one Tab press then lands (the press moves focus, so it runs last);
+//   spacing  applies the four SC 1.4.12 text-spacing values and lists elements in the
+//            region whose text is clipped by overflow hidden or clip that was not before.
+//
 // Raw output (one axe JSON file and one screenshot per scan, plus summary.json) goes to
 // a temporary folder outside the repository unless --out is given.
 const fs = require('fs');
@@ -81,6 +87,9 @@ for (const s of STATES) {
   if (!s.name || !s.region || typeof s.steps !== 'function') {
     notRun(`each state needs a name, a region selector, and a steps function; got ${JSON.stringify(s)}`);
   }
+  for (const m of s.measure || []) {
+    if (!['focus', 'spacing'].includes(m)) notRun(`state ${s.name}: unknown measurement ${m}; use focus or spacing`);
+  }
 }
 
 const OUT = path.resolve(outDir || fs.mkdtempSync(path.join(os.tmpdir(), 'scan-states-')));
@@ -91,6 +100,78 @@ fs.mkdirSync(OUT, { recursive: true });
 const settle = async page => { await page.waitForLoadState('networkidle').catch(() => {}); await page.waitForTimeout(400); };
 // openAll: open every <details> inside a selector.
 const openAll = (page, sel) => page.evaluate(s => document.querySelectorAll(`${s} details`).forEach(d => { d.open = true; }), sel);
+
+// Runs in the page before its own scripts: remember the last element that took focus,
+// so a focus measurement can say what was lost.
+const FOCUS_TRACKER = () => {
+  const describe = e => {
+    if (!e || e === document.body || e === document.documentElement) return null;
+    const path = [];
+    for (let n = e; n && n.nodeType === 1 && n !== document.body; n = n.parentElement) {
+      if (n.id) { path.unshift(`#${n.id}`); break; }
+      const same = n.parentElement ? [...n.parentElement.children].filter(c => c.tagName === n.tagName) : [];
+      path.unshift(same.length > 1 ? `${n.tagName.toLowerCase()}:nth-of-type(${same.indexOf(n) + 1})` : n.tagName.toLowerCase());
+    }
+    return { selector: path.join(' > '), tag: e.tagName.toLowerCase(), text: (e.innerText || e.value || e.getAttribute('aria-label') || '').replace(/\s+/g, ' ').trim().slice(0, 60) };
+  };
+  window.__daDescribe = describe;
+  document.addEventListener('focusin', ev => { window.__daLastFocus = describe(ev.target); }, true);
+};
+
+async function measureFocus(page) {
+  const read = () => page.evaluate(() => {
+    const a = document.activeElement;
+    const onBody = !a || a === document.body || a === document.documentElement;
+    return { onBody, element: onBody ? 'body' : window.__daDescribe(a), stillInDocument: window.__daLastFocus ? !!document.querySelector(window.__daLastFocus.selector) : null };
+  });
+  const before = await read();
+  const lastFocused = await page.evaluate(() => window.__daLastFocus || null);
+  const firstTabbable = await page.evaluate(() => {
+    const t = [...document.querySelectorAll('a[href], button, input, select, textarea, summary, [tabindex]')]
+      .find(e => e.tabIndex >= 0 && !e.disabled && e.getClientRects().length);
+    return t ? window.__daDescribe(t) : null;
+  });
+  await page.keyboard.press('Tab');
+  const afterTab = await read();
+  return {
+    activeElement: before.element,
+    onBody: before.onBody,
+    lastFocused,
+    lastFocusedStillInDocument: before.stillInDocument,
+    afterOneTab: afterTab.element,
+    tabWentToFirstTabbable: !!(firstTabbable && afterTab.element && afterTab.element.selector === firstTabbable.selector),
+  };
+}
+
+// The four values from SC 1.4.12 (knowledge/wcag/sc-1.4.12-text-spacing.md), set in em so
+// they scale with each element's font size, with !important as a user stylesheet would.
+const SPACING_CSS = `* { line-height: 1.5 !important; letter-spacing: 0.12em !important; word-spacing: 0.16em !important; }
+p { margin-bottom: 2em !important; }`;
+
+async function measureSpacing(page, region, outBase) {
+  const clipped = () => page.evaluate(sel => {
+    const root = sel === 'html' ? document.body : document.querySelector(sel);
+    if (!root) return [];
+    const found = [];
+    for (const e of [root, ...root.querySelectorAll('*')]) {
+      if (!e.getClientRects().length || !(e.innerText || '').trim()) continue;
+      const cs = getComputedStyle(e);
+      const hides = v => v === 'hidden' || v === 'clip';
+      const y = hides(cs.overflowY) ? e.scrollHeight - e.clientHeight : 0;
+      const x = hides(cs.overflowX) ? e.scrollWidth - e.clientWidth : 0;
+      if (y > 1 || x > 1) found.push({ ...window.__daDescribe(e), clippedY: y, clippedX: x, height: cs.height, overflow: `${cs.overflowX} ${cs.overflowY}` });
+    }
+    return found;
+  }, region);
+  const before = await clipped();
+  const style = await page.addStyleTag({ content: SPACING_CSS });
+  await page.waitForTimeout(100);
+  const after = await clipped();
+  await page.screenshot({ path: `${outBase}__spacing.png`, fullPage: true });
+  await style.evaluate(n => n.remove());
+  const seen = new Set(before.map(c => c.selector));
+  return { values: 'line-height 1.5, letter-spacing 0.12em, word-spacing 0.16em, paragraph margin-bottom 2em', newlyClipped: after.filter(c => !seen.has(c.selector)), clippedBefore: before };
+}
 
 const slim = list => list.map(r => ({
   id: r.id, impact: r.impact, tags: r.tags.filter(t => /^wcag\d/.test(t)), help: r.help,
@@ -141,6 +222,7 @@ async function retryContrast(page, res) {
   for (const pass of PASSES) {
     // bypassCSP lets axe be injected into a page whose policy blocks inline script.
     const context = await browser.newContext({ colorScheme: pass.colorScheme || 'light', viewport: pass.viewport, bypassCSP: true });
+    await context.addInitScript(FOCUS_TRACKER);
     const page = await context.newPage();
     let dialogChoice = 'dismiss';
     let currentState = '(page load)';
@@ -184,15 +266,19 @@ async function retryContrast(page, res) {
           const e = document.querySelector(s);
           return { page: d.scrollWidth - d.clientWidth, region: e ? e.scrollWidth - e.clientWidth : null };
         }, state.region);
+        const measures = state.measure || [];
+        const base = `${pass.id}__${state.name}`;
         const res = await runAxe(page, state.region);
         row.contrastRetry = await retryContrast(page, res);
         row.axe = res.testEngine.version;
         row.counts = { violations: res.violations.length, incomplete: res.incomplete.length, passes: res.passes.length, inapplicable: res.inapplicable.length };
         row.violations = slim(res.violations);
         row.incomplete = slim(res.incomplete);
-        const base = `${pass.id}__${state.name}`;
         fs.writeFileSync(path.join(OUT, `${base}.json`), JSON.stringify(res, null, 1));
         await page.screenshot({ path: path.join(OUT, `${base}.png`), fullPage: true });
+        if (measures.includes('spacing')) row.spacing = await measureSpacing(page, state.region, path.join(OUT, base));
+        // Last, because its Tab press moves focus. axe and the spacing check do not.
+        if (measures.includes('focus')) row.focus = await measureFocus(page);
       } catch (e) {
         row.error = `scan failed: ${String(e.message).split('\n')[0]}`;
       }
@@ -218,6 +304,17 @@ async function retryContrast(page, res) {
     console.log(`    violations=${r.counts.violations} incomplete=${r.counts.incomplete} passes=${r.counts.passes} inapplicable=${r.counts.inapplicable}`);
     if (!r.regionVisible) console.log('    WARNING: the region is not visible, so this scan may not show what the state was meant to show');
     if (r.contrastRetry) console.log(`    color-contrast incomplete: ${r.contrastRetry.retried} scrolled into view and checked again, ${r.contrastRetry.resolved} resolved`);
+    if (r.focus) {
+      const f = r.focus;
+      const name = e => e === 'body' ? '<body>' : e ? `${e.tag} ${e.selector}${e.text ? ` "${e.text}"` : ''}` : 'none';
+      console.log(`    FOCUS after the steps: ${name(f.activeElement)}; last focused: ${name(f.lastFocused)}${f.lastFocusedStillInDocument === false ? ' (no longer in the document)' : ''}`);
+      console.log(`    FOCUS after one Tab: ${name(f.afterOneTab)}${f.tabWentToFirstTabbable ? ' (the first focusable element on the page)' : ''}`);
+    }
+    if (r.spacing) {
+      console.log(`    SPACING applied (${r.spacing.values}): ${r.spacing.newlyClipped.length} element(s) newly clipped`);
+      for (const c of r.spacing.newlyClipped) console.log(`      ${c.tag} ${c.selector} "${c.text}": ${c.clippedY}px hidden vertically, ${c.clippedX}px horizontally (height ${c.height}, overflow ${c.overflow})`);
+      if (r.spacing.clippedBefore.length) console.log(`      ${r.spacing.clippedBefore.length} element(s) already clipped before spacing: ${r.spacing.clippedBefore.map(c => c.selector).join(', ')}`);
+    }
     for (const v of r.violations) {
       console.log(`    VIOLATION ${v.id} (${v.impact}) [${v.tags.join(', ')}] x${v.nodes.length}`);
       for (const n of v.nodes) console.log(`      ${n.target.join(' ')}`);

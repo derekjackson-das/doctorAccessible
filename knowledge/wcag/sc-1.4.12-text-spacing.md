@@ -29,7 +29,7 @@ Some people with dyslexia or low vision read far better with more space between 
 
 ## How it fails in code
 
-- Text clipped, truncated, or overlapping other text after the four spacing values are applied. Definite once observed. F104.
+- Text clipped, truncated, or overlapping other text after the four spacing values are applied. Definite once observed. F104. A measurement counts as observed: `tools/scan_states.js` with `measure: ['spacing']` applies the four values and lists each element whose text is newly cut off by `overflow: hidden` or `clip`, with the pixels hidden, and saves a screenshot. It does not detect overlap; that stays a visual check.
 - Text containers with fixed heights in pixels and `overflow: hidden`. Likely from code; confirm by applying the spacing.
 - Line height, letter spacing, or word spacing set in an element's `style` attribute. Likely; it resists user overrides.
 - Buttons or navigation items whose text wraps out of the control when spaced. Definite once observed.
@@ -50,4 +50,4 @@ All techniques are tier 2, from the Understanding page linked above.
 
 ## Automated coverage (tier 3)
 
-axe-core tags `avoid-inline-spacing` to this criterion. It flags spacing properties set in `style` attributes with `!important`, which block user overrides. Whether content survives the override is a rendering test and remains manual. Rule descriptions: https://dequeuniversity.com/rules/axe/ (axe-core 4.14 rule list).
+axe-core tags `avoid-inline-spacing` to this criterion. It flags spacing properties set in `style` attributes with `!important`, which block user overrides. Whether content survives the override is a rendering test. `tools/scan_states.js` measures clipping (above); overlap and lost functionality remain manual. Rule descriptions: https://dequeuniversity.com/rules/axe/ (axe-core 4.14 rule list).

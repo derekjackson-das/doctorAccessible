@@ -22,13 +22,15 @@
 </header>
 <main>
   <h1>Study spaces</h1>
-  <p>Show spaces in:</p>
-  <ul class="filters">
-    <li><button type="button" aria-pressed="true">All libraries</button></li>
-    <li><button type="button" aria-pressed="false">Science</button></li>
-    <li><button type="button" aria-pressed="false">Law</button></li>
-    <li><button type="button" aria-pressed="false">Music</button></li>
-  </ul>
+  <div role="group" aria-labelledby="filter-prompt">
+    <p id="filter-prompt">Show spaces in:</p>
+    <ul class="filters">
+      <li><button type="button" aria-pressed="true">All libraries</button></li>
+      <li><button type="button" aria-pressed="false">Science</button></li>
+      <li><button type="button" aria-pressed="false">Law</button></li>
+      <li><button type="button" aria-pressed="false">Music</button></li>
+    </ul>
+  </div>
   <ul>
     <li>Room 204, Science Library: six seats, whiteboard.</li>
     <li>Room 3B, Law Library: four seats, screen.</li>
