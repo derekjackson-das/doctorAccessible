@@ -6,6 +6,7 @@ Notable changes to Doctor Accessible, one section per release, newest first. Ver
 
 ## Unreleased
 
+- Scrollable regions: the SC 2.1.1 entry adds a container that scrolls with nothing focusable in it (likely; definite once a tester confirms it in a listed browser), which browsers reach such a box on their own, and the fix. Eval 054; eval 051 now graded from the entry (#108).
 - Measured checks: `tools/scan_states.js` can measure where focus goes after an action and apply the SC 1.4.12 text spacing to find clipped text; the verifier measures before it sends either case to manual review. The SC 2.4.3 entry gains the lost-focus case (likely; definite only when a Tab then breaks the order). Evals 052 and 053 (#104, #105).
 - Eval 050: the "Show spaces in:" prompt is now tied to the filter buttons with `role="group"` and `aria-labelledby`, and the key says so. Removes a second, unintended SC 1.3.1 defect that appeared in three of four regression runs.
 - New `tools/scan_states.js`: drives a page into each state (a tab, an open dialog, a theme, a width) with Playwright and runs axe there, for what `tools/axe.py` cannot reach on first load. Optional, with pinned versions; the verifier uses it when a page has such states. Eval 051 (#106).
