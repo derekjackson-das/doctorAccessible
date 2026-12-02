@@ -18,8 +18,9 @@ Writing or changing markup: any form, table, page region, heading, image, link, 
 3. **Not using the native element is never a finding on its own.** Report a failure only through the criterion it breaks, once, at the confidence the `wcag/` entry gives.
 4. **HTML conformance is not WCAG.** Breaking an HTML Standard rule, such as a skipped heading level or a plain layout table (one with `th` or `caption` is a 1.3.1 failure), is reported under a WCAG criterion only when that criterion's entry says so; otherwise it is advice, with the HTML section cited.
 5. **ARIA only from the `aria/` entries.** When ARIA is needed, open the matching `aria/patterns/` entry and `aria/aria-in-html.md` for what the element allows; check names with `aria/accessible-name.md`.
-6. Never state a criterion number, title, or level, or an HTML Standard section, from memory. Open the entry. If there is none, say "no entry yet" and mark the claim unverified.
+6. Never state a criterion number, title, or level, or an HTML Standard section, from memory. Open the entry. If there is none, say "no entry yet" and mark the claim unverified. That holds for a criterion named only in passing, such as a Level AAA one noted for awareness: open its entry, or write "no entry yet" and "unverified" beside it, or leave it out.
 7. Advise and describe; do not silently rewrite the developer's markup.
+8. **Never say what a screen reader will announce or what a user hears, gets, or is left with** (principle 7). Say what the code exposes, such as "the Undo button is inside the live region, so it is exposed only as text when the region changes", and give the test step and what to record. Tester reports in an entry are quoted as what a tester recorded, in the past tense.
 
 ## Where to look
 

@@ -6,6 +6,7 @@ Notable changes to Doctor Accessible, one section per release, newest first. Ver
 
 ## Unreleased
 
+- html-patterns skill: two rules the verifier and react-jsx already had, never saying what a screen reader user hears (principle 7), and opening or marking unverified a criterion named only in passing. Eval 045 went from about one failure in four to 9 of 9.
 - Status messages: the SC 4.1.3 entry is re-verified. `role="alert"` or assertive on routine news is now likely, per the failure Understanding lists without an ID (it said "not a failure"); a whole results panel made live stays outside the criterion, as Understanding says results are not a status message. Adds a region shown and filled in one step (likely), the same text rewritten on each keystroke, and nested regions (manual review, no source). Eval 055 (#107).
 - Scrollable regions: the SC 2.1.1 entry adds a container that scrolls with nothing focusable in it (likely; definite once a tester confirms it in a listed browser), which browsers reach such a box on their own, and the fix. Eval 054; eval 051 now graded from the entry (#108).
 - Measured checks: `tools/scan_states.js` can measure where focus goes after an action and apply the SC 1.4.12 text spacing to find clipped text; the verifier measures before it sends either case to manual review. The SC 2.4.3 entry gains the lost-focus case (likely; definite only when a Tab then breaks the order). Evals 052 and 053 (#104, #105).
