@@ -145,6 +145,7 @@ Each entry keeps the WCAG 2.2 AA Requirement (tier 1, from the `wcag/` entries) 
 | Motion | `design/motion.md` | 2026-10-23 |
 | Reflow | `design/reflow.md` | 2026-10-23 |
 | Text spacing | `design/text-spacing.md` | 2026-10-23 |
+| Text size | `design/text-size.md` | 2026-12-02 |
 
 ## Content: the writing mode
 
@@ -157,6 +158,7 @@ The reasoning behind each house standard in `docs/content-standards.md`, with ho
 | Organization | `content/organization.md` | 2026-10-23 |
 | Headings | `content/headings.md` | 2026-10-23 |
 | Link text | `content/link-text.md` | 2026-10-23 |
+| Links that open a new window | `content/new-window.md` | 2026-12-02 |
 | Alternative text | `content/alt-text.md` | 2026-10-23 |
 | Error messages and instructions | `content/error-messages.md` | 2026-10-23 |
 | Language | `content/language.md` | 2026-10-23 |

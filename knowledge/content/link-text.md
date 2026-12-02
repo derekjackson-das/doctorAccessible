@@ -26,7 +26,7 @@ Screen reader users often pull up a list of a page's links, sometimes sorted alp
 - **Put the distinguishing words first.** "Products (opens in a new window)", not "Opens in a new window: Products" (WebAIM).
 - **Do not say "link".** Screen readers already announce it (WebAIM).
 - **Same text, same destination** (house standard).
-- **Say when a link opens a file or a new window** (house standard; W3C advises indicating relevant information about the link target).
+- **Say when a link opens a file or a new window** (house standard; W3C advises indicating relevant information about the link target). Whether any criterion applies, and how to say it: `content/new-window.md`. A link the person activates fails no A or AA criterion by opening a new window.
 
 ## How to check it
 

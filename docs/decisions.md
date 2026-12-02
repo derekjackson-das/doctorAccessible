@@ -205,3 +205,13 @@ Any one of these is a reason to look again, under principle 1.
 **What it costs.** Not a new runtime: Node.js was already needed for `npx`. The cost is `npm ci` and a one-time browser install, Chromium and its headless shell, which took 569 MB on disk on macOS on 2026-12-01. Python tools stay standard library only. `tools/install.py` never copies `tools/node_modules`. Without the install the verifier falls back to `axe.py` and its own reading, as before. The plugin build (5.4) and the simpler-install work have to account for this step.
 
 **Rejected:** `npx` with pinned packages and no lockfile (fragile resolution, above); adding steps to `axe.py` (the CLI cannot script them); making Playwright required (most pages the verifier sees are static, and the team should not need a browser download to check a form).
+
+## 2026-12-02: a recommended minimum text size
+
+**The choice: Doctor Accessible recommends body text of at least `1rem`, which is 16px at the browser default, and no text smaller than `0.875rem`, which is 14px at the default. Both are set in relative units. This is a recommendation, not a requirement.** (#110)
+
+**Why.** WCAG 2.2 sets no minimum text size at Level A or AA, and no source in `knowledge/SOURCES.md` gives a number. WebAIM and Nielsen both advise against small text without naming a floor. A team still needs a number to design to, so Derek chose one. Both figures are in `rem` so that text follows the reader's browser font setting, which a minimum in `px` would ignore.
+
+**How it is reported.** Text below the recommendation is manual review under `knowledge/design/text-size.md`. It is never a WCAG finding and never definite. A project that sets its own minimum in `a11y-spec.md` replaces this one, and text below the project's minimum is then a spec deviation.
+
+**Rejected:** giving no number (it leaves every team to guess); a house standard in `docs/content-standards.md`, which would be graded likely (that file covers words, and a size choice is a design default); a floor in `px` (it does not follow the reader's settings).
