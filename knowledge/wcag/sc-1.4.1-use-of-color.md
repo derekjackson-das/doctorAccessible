@@ -24,7 +24,7 @@ Color can carry meaning, but never alone. If required fields are shown in red, a
 - Links inside body text distinguished from surrounding text by color alone, with no underline or other cue, where the link color's contrast with the body text is under 3:1. Definite. F73.
 - A chart or graph image whose series are told apart by color only, with no text alternative that supplies the information. Definite. F13.
 - Status shown by a colored dot or badge with no text or icon shape. Definite once confirmed the color is the only cue.
-- A selected tab or current page shown only by background color. Likely; often there is also a position or weight cue a person must confirm.
+- A selected tab or current page shown only by background color. Likely; often there is also a position or weight cue a person must confirm. When that background is also below 3:1 against the colors next to it, report it once, under SC 1.4.11 (`wcag/sc-1.4.11-non-text-contrast.md`), as Understanding 1.4.11 does with its pale yellow stars; this criterion keeps the case where the hue changes but the contrast holds.
 - A focus indicator that changes only color. Covered by 2.4.7 and 1.4.11 rather than here.
 
 ## How to meet it
