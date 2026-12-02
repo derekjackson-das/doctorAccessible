@@ -32,6 +32,7 @@ Any change or review that touches colors, focus styles, the size or spacing of c
 | Flashing, auto-playing motion, reduced motion | `knowledge/design/motion.md` |
 | Layout at 400% zoom and narrow widths | `knowledge/design/reflow.md` |
 | Line height, letter and word spacing, line length | `knowledge/design/text-spacing.md` |
+| Small text; is there a minimum size | `knowledge/design/text-size.md` |
 | How a person tests any of these | `knowledge/testing/` (zoom, reduced motion, forced colors, keyboard) |
 | The criteria themselves | `knowledge/INDEX.md`, then the `wcag/` entry |
 

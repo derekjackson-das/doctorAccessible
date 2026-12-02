@@ -44,6 +44,7 @@ Any change or review that adds or edits words a reader will see or hear: page co
 | What comes first, how it is chunked, lists and tables | `knowledge/content/organization.md` |
 | Does each heading say what its section holds | `knowledge/content/headings.md` |
 | Does each link say where it goes | `knowledge/content/link-text.md` |
+| A link that opens a new window or tab | `knowledge/content/new-window.md` |
 | Is this the right alt text, or should it be empty | `knowledge/content/alt-text.md` |
 | Labels, instructions, error messages | `knowledge/content/error-messages.md` |
 | Page language, other languages, abbreviations | `knowledge/content/language.md` |

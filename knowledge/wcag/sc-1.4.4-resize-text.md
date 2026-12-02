@@ -23,6 +23,7 @@ A person must be able to make the text twice as big using only the browser, and 
 - Form controls whose text does not grow with the rest of the page, because their size is fixed in pixels. Definite once observed. F80.
 - Font sizes set in viewport units (`vw`, `vh`) with no fallback, so text does not respond to zoom. Definite. F94.
 - Fixed-height containers with `overflow: hidden` around text. Likely from code; confirm by zooming.
+- Text that is small to begin with but enlarges to 200% without loss. Not a finding here: this criterion is about enlarging text, and no Level A or AA criterion sets a minimum size. Report the sizes as manual review under `design/text-size.md`.
 
 ## How to meet it
 
