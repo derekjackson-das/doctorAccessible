@@ -44,7 +44,7 @@ Here is one piece of work from beginning to end. The example is issue #14, the o
 
 ### 1. Set up, once
 
-1. Install Claude Code. Instructions are at https://docs.claude.com/en/docs/claude-code. Sign in with the account you were given.
+1. Install Claude Code. Instructions are at https://code.claude.com/docs/en/overview. Sign in with the account you were given.
 2. Clone the repo. In your terminal: `git clone https://github.com/derekjackson-das/doctorAccessible.git`, then `cd doctorAccessible`. If that is unfamiliar, install Claude Code first, start it in any folder, and say "Clone the doctorAccessible repo from derekjackson-das on GitHub into my Documents folder." It will do it.
 3. Start Claude Code: type `claude` in the repo folder. It reads the project rules and says hello.
 
