@@ -6,7 +6,7 @@ Notable changes to Doctor Accessible, one section per release, newest first. Ver
 
 ## Unreleased
 
-Nothing yet.
+- View changes without a page load: new `patterns/view-changes.md` grades an unchanged title under 2.4.2 (likely from code, definite once observed) and focus lost when the control used is replaced under 2.4.3; focus left on a navigation link and broken history are manual review, as no criterion covers them. The verifier checks title, focus and history on every view change, `scan_states.js` prints each state's title and address, and `check.py` grades a clean eval. Evals 059 and 060 (#96).
 
 ## 0.2.0 (2026-12-02)
 

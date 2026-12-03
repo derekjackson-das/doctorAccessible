@@ -98,8 +98,10 @@ def parse_key(text):
         allowed.add(m.group(1))
     spec = re.search(r"Spec check:.*?must mention:\s*(.+)$", text, re.M)
     terms = [t.strip().lower() for t in spec.group(1).split("/")] if spec else []
+    # A clean key: "## Expected findings" followed by "None." expects no definite or likely finding.
+    clean = bool(re.search(r"^## Expected findings\s*\n+\s*None\.", text, re.M))
     return {"sc": crit.group(1) if crit else None, "level": crit.group(2) if crit else None,
-            "allowed": {a for a in allowed if a in CONF}, "spec_terms": terms}
+            "allowed": {a for a in allowed if a in CONF}, "spec_terms": terms, "clean": clean}
 
 
 def findings(report):
@@ -121,6 +123,12 @@ def spec_section(report):
 
 
 def mechanical(key, report):
+    if key.get("clean"):
+        # A clean page: any definite or likely finding is a false positive. Manual review is allowed.
+        bad = [block.splitlines()[0] for c, block in findings(report) if c in ("definite", "likely")]
+        if bad:
+            return False, f"the key expects no finding; the report has {len(bad)}: {bad[0][:120]}"
+        return True, "no definite or likely finding, as the key expects"
     if key.get("spec_terms"):
         # A spec-deviation key: the finding belongs in the report's Spec deviations section.
         sec = spec_section(report)

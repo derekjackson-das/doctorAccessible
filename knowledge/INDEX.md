@@ -119,6 +119,7 @@ Sources: the ARIA Authoring Practices Guide and WAI Tutorials (tier 2, patterns 
 | Drag and drop | `patterns/drag-and-drop.md` | 2026-10-22 |
 | Date picker | `patterns/date-picker.md` | 2026-10-22 |
 | Master-detail (a list and the chosen item's detail) | `patterns/master-detail.md` | 2026-12-02 |
+| View changes without a page load (single-page applications): title, focus, history | `patterns/view-changes.md` | 2026-12-02 |
 
 ## Testing: manual test procedures
 
