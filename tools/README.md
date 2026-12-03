@@ -7,7 +7,7 @@ Drives a page into each state listed in a states file with Playwright, then runs
 ```
 npm ci --prefix tools                           # once: the pinned packages
 npx --prefix tools playwright install chromium  # once: the browser they need
-node tools/scan_states.js page.html my-states.js [--out DIR]
+node tools/scan_states.js page.html my-states.js [--out DIR] [--root DIR]
 python3 -m unittest tools/test_scan_states.py
 ```
 
@@ -19,12 +19,13 @@ python3 -m unittest tools/test_scan_states.py
     - `spacing`: applies the four SC 1.4.12 values (line height 1.5, letter spacing 0.12em, word spacing 0.16em, paragraph spacing 2em, with `!important`) and lists each element in the region whose text is newly cut off by `overflow: hidden` or `clip`, with the pixels hidden, plus a `__spacing.png` screenshot. The values are removed again afterwards. It does not detect overlapping text.
   - `passes`: each `{ id, colorScheme, viewport, setup }`. The default is three: light at 1280×900, dark at 1280×900, light at 320×800. Dark comes from `prefers-color-scheme`; for a page with its own theme toggle, give the pass a `setup(page)` step that sets it.
   - `notReachable`: `[{ name, reason }]` for states the file cannot drive, such as those behind sign-in or seeded data. They are printed, so a clean summary is not read as covering them.
+- **Local files and `--root`.** A local file is opened over `file://`, where a root-relative path (`/static/app.css`) points at the root of the disk. Stylesheets and scripts that fail to load that way are listed in a WARNING line, and in `missingAssets` in `summary.json`: the page was scanned unstyled or without its scripts, so states its scripts build may not be reached, and contrast, target size, and spacing results are not valid. `--root DIR` serves `DIR`, the site's root folder, on `127.0.0.1` and a free port for the run, and opens the file from there, so those paths load. `DIR` must hold the file. The server is a plain static one: no rewrites, and a folder serves its `index.html`. Example: `samples/site/` with `samples/states-site.js`.
 - **States chain.** States run in order within one page load per pass. If a step fails, that state is reported as an error and the rest of that pass as not reached, rather than scanned from wherever the page was left.
 - **Output:** per scan, the pass, theme, viewport, state, region, time, whether the region is visible, sideways overflow for the page and the region, the counts, and every violation and incomplete result with its targets. Native prompts are logged with their text and whether they were accepted or dismissed. One raw axe JSON file and one screenshot per scan, plus `summary.json`, go to a temporary folder outside the repository unless `--out` is given.
 - **Contrast retry:** an incomplete `color-contrast` node is scrolled into view and checked once more; the output says how many were retried and resolved.
 - **Not handled:** sign-in, zoom, overlapping text under text spacing, forced colors, reduced motion, and waiting on a condition other than the network going quiet (`settle`); a step that needs more waits for it itself.
 - **Not a verdict:** a clean scan covers only the states scanned, and axe finds a minority of defects there.
-- **Source:** a prototype written during a blind review on 2026-11-20, rebuilt here with the gaps in #106 closed; the `focus` and `spacing` measurements added for #104. Checked on 2026-12-01 with Playwright 1.64.1, Chromium 156, axe-core 4.14.1: on eval 051, 12 scans and one `scrollable-region-focusable` violation, in the dialog state of each pass.
+- **Source:** a prototype written during a blind review on 2026-11-20, rebuilt here with the gaps in #106 closed; the `focus` and `spacing` measurements added for #104. Checked on 2026-12-01 with Playwright 1.64.1, Chromium 156, axe-core 4.14.1: on eval 051, 12 scans and one `scrollable-region-focusable` violation, in the dialog state of each pass. The `file://` warning and `--root` added for #136.
 
 ## readability.py
 

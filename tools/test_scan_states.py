@@ -1,4 +1,5 @@
-"""Run tools/scan_states.js on evals 051, 052 and 053 and check what it reports.
+"""Run tools/scan_states.js on evals 051, 052 and 053, and on tools/samples/site, and check
+what it reports.
 
     python3 -m unittest tools/test_scan_states.py
 
@@ -18,14 +19,15 @@ REPO = TOOLS.parent
 EVALS = REPO / "evals"
 
 
-def scan(page, states):
-    """Run the tool; skip the test when it says "not run"."""
+def scan(page, states, extra=()):
+    """Run the tool; skip the test when it says "not run". `page` is an eval folder or a path."""
     node = shutil.which("node")
     if not node:
         raise unittest.SkipTest("Node.js is not on PATH")
     out = tempfile.mkdtemp(prefix="test-scan-states-")
     result = subprocess.run(
-        [node, str(TOOLS / "scan_states.js"), str(EVALS / page / "input.html"), str(TOOLS / "samples" / states), "--out", out],
+        [node, str(TOOLS / "scan_states.js"), str(page if isinstance(page, pathlib.Path) else EVALS / page / "input.html"),
+         str(TOOLS / "samples" / states), "--out", out, *extra],
         capture_output=True, text=True, timeout=300,
     )
     if result.returncode == 2:
@@ -83,6 +85,38 @@ class Measurements(unittest.TestCase):
             self.assertEqual(len(clipped), 3, s["pass"])
             self.assertTrue(all(c["clippedY"] > 1 for c in clipped))
             self.assertEqual(s["spacing"]["clippedBefore"], [])
+
+
+class RootRelative(unittest.TestCase):
+    """tools/samples/site loads its CSS and JavaScript from /static/, which file:// cannot reach."""
+    SITE = TOOLS / "samples" / "site"
+
+    def test_file_url_warns_and_misses_the_scripted_state(self):
+        out, result, summary = scan(self.SITE / "index.html", "states-site.js")
+        self.addCleanup(shutil.rmtree, out, True)
+        self.assertEqual(sorted(summary["missingAssets"]), ["/static/site.css", "/static/site.js"])
+        self.assertIn("WARNING: 2 stylesheet(s) or script(s) did not load", result.stdout)
+        details = next(s for s in summary["scans"] if s["state"] == "details")
+        self.assertIn("step failed", details["error"])
+
+    def test_root_serves_the_site(self):
+        out, result, summary = scan(self.SITE / "index.html", "states-site.js", ("--root", str(self.SITE)))
+        self.addCleanup(shutil.rmtree, out, True)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertTrue(summary["url"].startswith("http://127.0.0.1:"))
+        self.assertEqual(summary["missingAssets"], [])
+        self.assertNotIn("WARNING", result.stdout)
+        self.assertTrue(all("counts" in s for s in summary["scans"]))
+
+    def test_root_must_hold_the_file(self):
+        node = shutil.which("node")
+        if not node:
+            raise unittest.SkipTest("Node.js is not on PATH")
+        result = subprocess.run(
+            [node, str(TOOLS / "scan_states.js"), str(self.SITE / "index.html"), str(TOOLS / "samples" / "states-site.js"),
+             "--root", str(self.SITE / "static")], capture_output=True, text=True, timeout=60)
+        self.assertEqual(result.returncode, 2)
+        self.assertIn("does not hold", result.stdout)
 
 
 if __name__ == "__main__":

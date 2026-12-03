@@ -2,7 +2,7 @@
 // Drive a page into each state in a states file with Playwright, then run axe-core
 // with the WCAG 2.2 tags (the same tags as tools/axe.py) on the region that state shows.
 //
-//   node tools/scan_states.js <file-or-url> <states-file.js> [--out DIR]
+//   node tools/scan_states.js <file-or-url> <states-file.js> [--out DIR] [--root DIR]
 //
 // tools/axe.py scans a page as first loaded. This tool clicks, opens dialogs, sets a
 // theme and a viewport, and scans each state it reaches. Use it when the page has
@@ -22,11 +22,17 @@
 //   spacing  applies the four SC 1.4.12 text-spacing values and lists elements in the
 //            region whose text is clipped by overflow hidden or clip that was not before.
 //
+// A local file is opened over file://, where a root-relative path (/static/app.css) points
+// at the root of the disk. Stylesheets and scripts that fail to load that way are listed
+// with a warning. --root DIR serves DIR on a local port for the run and opens the file
+// from there, so those paths load; DIR is the site's root, which must hold the file.
+//
 // Raw output (one axe JSON file and one screenshot per scan, plus summary.json) goes to
 // a temporary folder outside the repository unless --out is given.
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
+const http = require('http');
 const { pathToFileURL } = require('url');
 
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
@@ -44,17 +50,28 @@ function notRun(reason) {
 // --- arguments -------------------------------------------------------------------
 const args = process.argv.slice(2);
 let outDir = null;
+let rootDir = null;
 const positional = [];
 for (let i = 0; i < args.length; i++) {
   if (args[i] === '--out') outDir = args[++i];
+  else if (args[i] === '--root') rootDir = args[++i];
   else positional.push(args[i]);
 }
 if (positional.length !== 2) {
-  console.error('usage: node tools/scan_states.js <file-or-url> <states-file.js> [--out DIR]');
+  console.error('usage: node tools/scan_states.js <file-or-url> <states-file.js> [--out DIR] [--root DIR]');
   process.exit(2);
 }
 const [target, statesFile] = positional;
-const url = /^[a-z]+:\/\//i.test(target) ? target : pathToFileURL(path.resolve(target)).href;
+const isUrl = /^[a-z]+:\/\//i.test(target);
+let url = isUrl ? target : pathToFileURL(path.resolve(target)).href;
+let pagePath = null;
+if (rootDir) {
+  if (isUrl) notRun('--root is for a local file; a URL is already served');
+  rootDir = path.resolve(rootDir);
+  const rel = path.relative(rootDir, path.resolve(target));
+  if (!rel || rel.startsWith('..') || path.isAbsolute(rel)) notRun(`--root ${rootDir} does not hold ${target}`);
+  pagePath = '/' + rel.split(path.sep).map(encodeURIComponent).join('/');
+}
 
 // --- pinned packages and the browser -----------------------------------------------
 const pins = JSON.parse(fs.readFileSync(path.join(__dirname, 'package.json'), 'utf8')).dependencies;
@@ -173,6 +190,25 @@ async function measureSpacing(page, region, outBase) {
   return { values: 'line-height 1.5, letter-spacing 0.12em, word-spacing 0.16em, paragraph margin-bottom 2em', newlyClipped: after.filter(c => !seen.has(c.selector)), clippedBefore: before };
 }
 
+// --root: a static server for the site's folder, on 127.0.0.1 and a free port.
+const TYPES = { '.html': 'text/html', '.htm': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.mjs': 'text/javascript',
+  '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg',
+  '.gif': 'image/gif', '.webp': 'image/webp', '.ico': 'image/x-icon', '.woff': 'font/woff', '.woff2': 'font/woff2', '.txt': 'text/plain' };
+function serve(root) {
+  const server = http.createServer((req, res) => {
+    let p = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+    let file = path.resolve(root, '.' + p);
+    if (file !== root && !file.startsWith(root + path.sep)) { res.writeHead(403); res.end(); return; }
+    if (fs.existsSync(file) && fs.statSync(file).isDirectory()) file = path.join(file, 'index.html');
+    fs.readFile(file, (err, body) => {
+      if (err) { res.writeHead(404); res.end(); return; }
+      res.writeHead(200, { 'Content-Type': TYPES[path.extname(file).toLowerCase()] || 'application/octet-stream' });
+      res.end(body);
+    });
+  });
+  return new Promise(resolve => server.listen(0, '127.0.0.1', () => resolve(server)));
+}
+
 const slim = list => list.map(r => ({
   id: r.id, impact: r.impact, tags: r.tags.filter(t => /^wcag\d/.test(t)), help: r.help,
   nodes: r.nodes.map(n => ({ target: n.target, html: n.html.slice(0, 300), summary: n.failureSummary })),
@@ -215,15 +251,24 @@ async function retryContrast(page, res) {
 }
 
 (async () => {
+  const server = rootDir ? await serve(rootDir) : null;
+  if (server) url = `http://127.0.0.1:${server.address().port}${pagePath}`;
   const browser = await chromium.launch().catch(e => notRun(`Chromium did not start: ${String(e.message).split('\n')[0]}`));
   const browserVersion = browser.version();
-  const summary = { url, statesFile: path.resolve(statesFile), versions: { ...versions, chromium: browserVersion }, out: OUT, scans: [], dialogs: [], notReachable: NOT_REACHABLE };
+  const summary = { url, root: rootDir, statesFile: path.resolve(statesFile), versions: { ...versions, chromium: browserVersion }, out: OUT, scans: [], dialogs: [], notReachable: NOT_REACHABLE, missingAssets: [] };
 
   for (const pass of PASSES) {
     // bypassCSP lets axe be injected into a page whose policy blocks inline script.
     const context = await browser.newContext({ colorScheme: pass.colorScheme || 'light', viewport: pass.viewport, bypassCSP: true });
     await context.addInitScript(FOCUS_TRACKER);
     const page = await context.newPage();
+    // A stylesheet or script that fails over file://, usually a root-relative path.
+    page.on('requestfailed', r => {
+      if (r.url().startsWith('file:') && ['stylesheet', 'script'].includes(r.resourceType())) {
+        const p = decodeURIComponent(new URL(r.url()).pathname);
+        if (!summary.missingAssets.includes(p)) summary.missingAssets.push(p);
+      }
+    });
     let dialogChoice = 'dismiss';
     let currentState = '(page load)';
     page.on('dialog', d => {
@@ -287,15 +332,22 @@ async function retryContrast(page, res) {
     await context.close();
   }
   await browser.close();
+  if (server) server.close();
   fs.writeFileSync(path.join(OUT, 'summary.json'), JSON.stringify(summary, null, 1));
 
   // --- report ----------------------------------------------------------------------
   const scanned = summary.scans.filter(r => r.counts);
   console.log(`scan_states: Playwright ${versions.playwright}, Chromium ${browserVersion}, axe-core ${versions['axe-core']}`);
   console.log(`tags: ${TAGS.join(',')}`);
-  console.log(`url: ${url}`);
+  console.log(`url: ${url}${rootDir ? `  (served from --root ${rootDir})` : ''}`);
   console.log(`raw output: ${OUT}`);
   console.log(`scans: ${scanned.length} of ${summary.scans.length}`);
+  if (summary.missingAssets.length) {
+    console.log(`WARNING: ${summary.missingAssets.length} stylesheet(s) or script(s) did not load over file://: ${summary.missingAssets.join(', ')}. ` +
+      'A root-relative path points at the root of the disk there, so the page was scanned unstyled or without its scripts: ' +
+      'states its scripts build may not be reached, and contrast, target size, and spacing results are not valid. ' +
+      'Run again with --root <the site\'s root folder>, or scan the served URL.');
+  }
   for (const r of summary.scans) {
     const head = `${r.pass}  ${r.state}  [${r.region}]  theme=${r.theme} viewport=${r.viewport}`;
     if (r.notReached) { console.log(`${head}  NOT REACHED: ${r.notReached}`); continue; }
