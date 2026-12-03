@@ -2,7 +2,7 @@
 
 ## scan_states.js
 
-Drives a page into each state listed in a states file with Playwright, then runs axe-core on the region that state shows, with the same WCAG 2.2 tags as `axe.py` (#106). `axe.py` scans a page as first loaded; on a page with tabs, dialogs, or content a script reveals, that is one view out of many. This is the one Node.js tool; everything else in `tools/` is Python.
+Drives a page into each state listed in a states file with Playwright, then runs axe-core on the region that state shows, with the same WCAG 2.2 tags as `axe.py` (#106). `axe.py` scans a page as first loaded; on a page with tabs, dialogs, or content a script reveals, that is one view out of many. This is the one Node.js tool; everything else in `tools/` is Python. The commands in this file say `python3`, the name on macOS and Linux; on Windows, where Python installs as `python`, use that.
 
 ```
 npm ci --prefix tools                           # once: the pinned packages
@@ -31,8 +31,8 @@ python3 -m unittest tools/test_scan_states.py
 Flesch-Kincaid Grade Level over the main content of an HTML, Markdown, or text file (roadmap 4.7). Standard library only.
 
 ```
-python tools/readability.py page.html --target 8
-python -m unittest tools/test_readability.py
+python3 tools/readability.py page.html --target 8
+python3 -m unittest tools/test_readability.py
 ```
 
 - **Formula:** as printed in Kincaid, Fishburne, Rogers, and Chissom, Research Branch Report 8-75 (1975), Table 3: grade = .39 (words per sentence) + 11.8 (syllables per word) - 15.59.
@@ -58,19 +58,20 @@ python3 -m unittest tools/test_install.py
 
 ## build_axe_rules.py
 
-Rebuilds `knowledge/axe-rules.md` from axe-core's own rule list, with titles, levels, and entries from `knowledge/INDEX.md` (roadmap 4.2): `python tools/build_axe_rules.py --axe-dir <npm cache>/_npx/<hash>/node_modules/axe-core`.
+Rebuilds `knowledge/axe-rules.md` from axe-core's own rule list, with titles, levels, and entries from `knowledge/INDEX.md` (roadmap 4.2): `python3 tools/build_axe_rules.py --axe-dir <npm cache>/_npx/<hash>/node_modules/axe-core`.
 
 ## axe.py
 
 Runs axe on a page with the WCAG 2.2 tags and prints every result bucket (roadmap 4.1). Standard library only; needs Node.js for `npx`.
 
 ```
-python tools/axe.py evals/001-missing-label/input.html
+python3 tools/axe.py evals/001-missing-label/input.html
 ```
 
 - **Command:** `npx --yes @axe-core/cli <url> --tags wcag2a,wcag2aa,wcag21a,wcag21aa,wcag22aa --stdout`. A file path is turned into a `file://` URL.
-- **Output:** the axe version; the path of the raw JSON, saved in a temporary folder and never in the repository; each violation and incomplete result with its rule, impact, WCAG tags, and targets; the pass and inapplicable counts; and a trimmed raw block for the verifier's report.
+- **Output:** the axe version; the path of the raw JSON, saved in a temporary folder and never in the repository and named for the page (an eval's folder, a file's name, or a URL's host, port, and last path part, so two local servers are told apart); each violation and incomplete result with its rule, impact, WCAG tags, and targets; the pass and inapplicable counts; and a trimmed raw block for the verifier's report.
 - **Setup it handles:** no `npx` (it says "axe: not run" and exits 2; set `DOCTOR_A11Y_NODE_DIR` to a Node.js folder that is not on PATH). It also reads the Chrome and ChromeDriver paths that `npx browser-driver-manager install chrome` saves and passes them with forward slashes, which avoids the Windows path problem in `evals/README.md`.
+- **`file://` warning:** a local file that loads a stylesheet or script from a root-relative path (`/static/app.css`) cannot load it over `file://`, where the path points at the root of the disk. The page is then scanned unstyled and without its scripts. `axe.py` prints a warning naming the assets and suggests serving the folder and scanning the URL. Tests: `python3 -m unittest tools/test_axe.py`.
 - **Not a verdict:** axe finds a minority of defects. A clean run is not a pass.
 
 ## check_links.py
@@ -78,8 +79,8 @@ python tools/axe.py evals/001-missing-label/input.html
 Checks every link and every repo path named in the library's Markdown: `knowledge/`, `.claude/`, `docs/`, `templates/`, each `evals/*/expected.md`, and the top-level README, CONTRIBUTING, and CLAUDE files. Standard library only.
 
 ```
-python tools/check_links.py            # paths and links
-python tools/check_links.py --no-web   # paths only, in a second
+python3 tools/check_links.py            # paths and links
+python3 tools/check_links.py --no-web   # paths only, in a second
 ```
 
 - **Paths:** a backticked path such as `knowledge/wcag/sc-1.1.1-non-text-content.md`, or `wcag/...` read from `knowledge/`, must exist. Placeholders (`<name>`, `x.x.x`, `...`, `NNN`) are skipped, and so is the roadmap, whose paths are planned files.

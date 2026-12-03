@@ -181,6 +181,8 @@ doctorAccessible/
 
 ## Common Commands
 
+The Python commands say `python3`, the name on macOS and Linux. On Windows, where Python installs as `python`, use that.
+
 ```
 # Run the verifier on an eval by hand (from a Claude Code session)
 Use the verifier agent on evals/001-missing-label/input.html and compare to expected.md
@@ -189,25 +191,25 @@ Use the verifier agent on evals/001-missing-label/input.html and compare to expe
 npx --yes browser-driver-manager install chrome
 
 # axe on a file or URL, with the WCAG 2.2 tags, raw JSON saved outside the repo
-python tools/axe.py evals/001-missing-label/input.html
+python3 tools/axe.py evals/001-missing-label/input.html
 # (the bare CLI: npx --yes @axe-core/cli --tags wcag2a,wcag2aa,wcag21a,wcag21aa,wcag22aa <url-or-file>;
 #  the default run skips rules tagged for WCAG 2.2, so always pass the tags)
 
 # every page eval (-s: every skill eval; -a: both), headless, then grade the reports
 evals/run.sh -j 4 -o <folder>
-python evals/check.py <folder>
+python3 evals/check.py <folder>
 
 # reading level, and a check of every link and path in the library
 # axe in each state a script reaches (one-time setup: npm ci --prefix tools,
 #  then npx --prefix tools playwright install chromium)
 node tools/scan_states.js <file-or-url> <states-file.js>
 
-python tools/readability.py <file> --target 8
-python tools/check_links.py
+python3 tools/readability.py <file> --target 8
+python3 tools/check_links.py
 
 # install Doctor Accessible into a project (interim until the plugin, roadmap 5.4)
-python tools/install.py <project-folder>            # dry run, writes nothing
-python tools/install.py <project-folder> --apply    # write the files
+python3 tools/install.py <project-folder>            # dry run, writes nothing
+python3 tools/install.py <project-folder> --apply    # write the files
 ```
 
 ---

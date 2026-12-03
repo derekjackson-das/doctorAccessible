@@ -1,6 +1,6 @@
 """Checks tools/install.py against a fake repo in a temporary folder.
 
-Run: python -m unittest tools/test_install.py   (from the repo root)
+Run: python3 -m unittest tools/test_install.py   (from the repo root)
 
 The real repo is never written to. Each test builds a small fake repo with the same
 layout, installs into a fresh project folder, then changes the fake repo or the project

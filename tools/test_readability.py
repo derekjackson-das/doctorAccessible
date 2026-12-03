@@ -1,6 +1,6 @@
 """Checks tools/readability.py against hand counts on three samples.
 
-Run: python -m unittest tools/test_readability.py   (from the repo root)
+Run: python3 -m unittest tools/test_readability.py   (from the repo root)
 
 Each sample was counted by hand, word by word, before the tool was run. The
 counts and the grade they give (the formula in readability.py) are below.

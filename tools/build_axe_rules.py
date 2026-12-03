@@ -1,7 +1,7 @@
 """Rebuild knowledge/axe-rules.md from axe-core's own rule list.
 
 Usage:
-    python tools/build_axe_rules.py --axe-dir <path to node_modules/axe-core>
+    python3 tools/build_axe_rules.py --axe-dir <path to node_modules/axe-core>
 
 The rule IDs and tags come from axe-core (`axe.getRules()`), run with Node.js. The
 criterion titles, levels, and entry paths come from knowledge/INDEX.md, so nothing is

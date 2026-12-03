@@ -52,8 +52,8 @@ Then copy `templates/a11y-spec.md` a second time, to your project root as `a11y-
 /consult             the pause before any feature
 /wcag  /html-patterns  /content  /design  /react-jsx     build-side skills
 /at-test-protocol    the human test script
-python tools/axe.py page.html            axe with the WCAG 2.2 tags
-python tools/readability.py page.html --target 8
+python3 tools/axe.py page.html            axe with the WCAG 2.2 tags
+python3 tools/readability.py page.html --target 8
 ```
 
 ## What it will not do
