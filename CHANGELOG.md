@@ -4,6 +4,10 @@ Notable changes to Doctor Accessible, one section per release, newest first. Ver
 
 > **Doctor Accessible is a demo and prototype.** It is shared so others can see how it was built and learn from it. Do not use it on live code or in real development work.
 
+## Unreleased
+
+Nothing yet.
+
 ## 0.2.0 (2026-12-02)
 
 - `scan_states.js`: warns when a local file's stylesheets or scripts fail to load over `file://` (root-relative paths), and `--root DIR` serves the site's folder on a local port for the run so they load. The verifier reruns with `--root`, and uses it for a served scan after an `axe.py` warning. Sample in `tools/samples/site/` (#136).
