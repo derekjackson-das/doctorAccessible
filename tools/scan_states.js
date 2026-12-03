@@ -305,6 +305,8 @@ async function retryContrast(page, res) {
       }
       try {
         row.time = new Date().toISOString();
+        row.title = await page.title();
+        row.address = page.url();
         row.regionVisible = await page.evaluate(s => { const e = document.querySelector(s); return !!e && e.getClientRects().length > 0; }, state.region);
         row.overflowX = await page.evaluate(s => {
           const d = document.documentElement;
@@ -353,6 +355,7 @@ async function retryContrast(page, res) {
     if (r.notReached) { console.log(`${head}  NOT REACHED: ${r.notReached}`); continue; }
     if (r.error) { console.log(`${head}  ERROR ${r.error}`); continue; }
     console.log(`${head}  time=${r.time}  visible=${r.regionVisible}  overflowX page=${r.overflowX.page} region=${r.overflowX.region}`);
+    console.log(`    title=${JSON.stringify(r.title)}  address=${r.address}`);
     console.log(`    violations=${r.counts.violations} incomplete=${r.counts.incomplete} passes=${r.counts.passes} inapplicable=${r.counts.inapplicable}`);
     if (!r.regionVisible) console.log('    WARNING: the region is not visible, so this scan may not show what the state was meant to show');
     if (r.contrastRetry) console.log(`    color-contrast incomplete: ${r.contrastRetry.retried} scrolled into view and checked again, ${r.contrastRetry.resolved} resolved`);

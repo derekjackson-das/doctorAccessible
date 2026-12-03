@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overview - Course portal</title>
+<style>
+  body { font: 16px/1.5 system-ui, sans-serif; margin: 1rem; color: #1a1a1a; background: #fff; }
+  nav ul { list-style: none; padding: 0; display: flex; gap: 1rem; }
+  a { color: #0b4f9c; }
+  a[aria-current="page"] { font-weight: 700; text-decoration-thickness: 3px; }
+  a:focus-visible { outline: 3px solid #0b4f9c; outline-offset: 2px; }
+</style>
+</head>
+<body>
+<header>
+  <p>Course portal: Introduction to Statistics</p>
+  <nav aria-label="Course">
+    <ul>
+      <li><a href="#overview">Overview</a></li>
+      <li><a href="#grades">Grades</a></li>
+      <li><a href="#settings">Settings</a></li>
+    </ul>
+  </nav>
+</header>
+<main id="view"></main>
+<footer><p>Questions about the course: <a href="mailto:stats-tf@example.edu">email your teaching fellow</a>.</p></footer>
+<script>
+const views = {
+  overview: { name: 'Overview', html: `<h1>Overview</h1>
+    <p>Week 12 of 14. Your next assignment is due on Friday.</p>
+    <p><a href="#grades">See all grades</a></p>` },
+  grades: { name: 'Grades', html: `<h1>Grades</h1>
+    <ul>
+      <li>Problem set 1: 18 of 20</li>
+      <li>Problem set 2: 17 of 20</li>
+      <li>Midterm: 41 of 50</li>
+    </ul>` },
+  settings: { name: 'Settings', html: `<h1>Settings</h1>
+    <p>Email reminders are on. Ask your teaching fellow to change them.</p>` },
+};
+
+function render(moveFocus) {
+  const key = views[location.hash.slice(1)] ? location.hash.slice(1) : 'overview';
+  const view = document.getElementById('view');
+  view.innerHTML = views[key].html;
+  document.title = `${views[key].name} - Course portal`;
+  document.querySelectorAll('nav a').forEach(a => {
+    if (a.getAttribute('href') === '#' + key) a.setAttribute('aria-current', 'page');
+    else a.removeAttribute('aria-current');
+  });
+  if (moveFocus) {
+    const h1 = view.querySelector('h1');
+    h1.setAttribute('tabindex', '-1');
+    h1.focus();
+  }
+}
+
+// A view change (a link, Back, or Forward) moves focus to the new view's heading.
+// The first load does not, so the page starts at the top as any page does.
+window.addEventListener('hashchange', () => render(true));
+render(false);
+</script>
+</body>
+</html>

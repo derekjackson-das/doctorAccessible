@@ -64,7 +64,7 @@ Manual tests owed: <from the spec's AT list; what to do and what to record>
 |---|---|
 | The format of a need statement, pattern decision, banned pattern | `templates/a11y-spec.md` |
 | Which criteria a thing touches | `knowledge/INDEX.md`, then the entry; the `wcag` skill's map by topic |
-| Whether a pattern is worth building, and what it costs to build right | `knowledge/patterns/<pattern>.md` (nine entries; the engineering view with practitioner tests) and `knowledge/ux/<pattern>.md` where one exists (the research view) |
+| Whether a pattern is worth building, and what it costs to build right | `knowledge/patterns/<pattern>.md` (eleven entries; the engineering view with practitioner tests) and `knowledge/ux/<pattern>.md` where one exists (the research view) |
 | Who uses a thing and how to write a need statement | `knowledge/ux/learning-who-uses-a-thing.md`, `knowledge/ux/writing-a-need-statement.md`, `knowledge/ux/personas-from-research.md` |
 | Memory, attention, understanding: what helps | `knowledge/coga/`, one entry per objective of Making Content Usable (tier 2) |
 | How the words should read | `docs/content-standards.md` |

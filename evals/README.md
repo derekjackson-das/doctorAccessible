@@ -14,7 +14,7 @@ evals/
     text.md         instead of input.html, for a content eval (see below)
 ```
 
-One intended defect per eval unless its `expected.md` says otherwise. Everything else in the input is kept clean on purpose, so a false positive is visible.
+One intended defect per eval unless its `expected.md` says otherwise. Everything else in the input is kept clean on purpose, so a false positive is visible. A clean eval has no defect at all: its `expected.md` says "None." under "## Expected findings", and `check.py` passes it when the report has no definite or likely finding (manual review notes are allowed). It shows that a correct build is not reported.
 
 ## Transcript evals
 
