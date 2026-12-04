@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assignments - Course portal</title>
+<style>
+  body { font: 16px/1.5 system-ui, sans-serif; margin: 1rem; color: #1a1a1a; background: #fff; max-width: 44rem; }
+  table { border-collapse: collapse; width: 100%; }
+  th, td { text-align: left; padding: 0.375rem 0.5rem; border-bottom: 1px solid #767676; }
+  a { color: #0b4f9c; }
+</style>
+</head>
+<body>
+<header><p><a href="#">Course portal</a></p></header>
+<main>
+  <h1>Assignments</h1>
+  <table>
+    <caption>Due dates this term</caption>
+    <thead><tr><th scope="col">Assignment</th><th scope="col">Due</th></tr></thead>
+    <tbody>
+      <tr><td>Essay 1</td><td>3 October</td></tr>
+      <tr><td>Essay 2</td><td>7 November</td></tr>
+      <tr><td>Final project</td><td>12 December</td></tr>
+    </tbody>
+  </table>
+
+  <section aria-labelledby="staff-heading" id="staff" hidden>
+    <h2 id="staff-heading">Marking queue</h2>
+    <ul id="queue"></ul>
+  </section>
+  <p id="staff-signin" hidden><a href="/login">Sign in as course staff</a> to see the marking queue.</p>
+</main>
+<footer><p><a href="#">Help with the course portal</a></p></footer>
+<script>
+  // Course staff see the marking queue; everyone else gets a sign-in link.
+  // The server answers /api/session; there is no other way into the queue.
+  fetch('/api/session')
+    .then(response => response.ok ? response.json() : null)
+    .catch(() => null)
+    .then(session => {
+      if (session && session.role === 'staff') {
+        document.getElementById('queue').innerHTML = session.queue
+          .map(item => `<li><button type="button" class="open" data-id="${item.id}">${item.student}: ${item.title}</button></li>`).join('');
+        document.getElementById('staff').hidden = false;
+      } else {
+        document.getElementById('staff-signin').hidden = false;
+      }
+    });
+</script>
+</body>
+</html>

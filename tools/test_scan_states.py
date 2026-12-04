@@ -1,4 +1,4 @@
-"""Run tools/scan_states.js on evals 051, 052 and 053, and on tools/samples/site, and check
+"""Run tools/scan_states.js on evals 051, 052, 053 and 061, and on tools/samples/site, and check
 what it reports.
 
     python3 -m unittest tools/test_scan_states.py
@@ -85,6 +85,17 @@ class Measurements(unittest.TestCase):
             self.assertEqual(len(clipped), 3, s["pass"])
             self.assertTrue(all(c["clippedY"] > 1 for c in clipped))
             self.assertEqual(s["spacing"]["clippedBefore"], [])
+
+    def test_text_spacing_clips_textareas(self):
+        # A textarea's text is its value, which innerText does not hold (#143).
+        out, result, summary = scan("061-textarea-spacing-clipped", "states-061.js")
+        self.addCleanup(shutil.rmtree, out, True)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        for s in summary["scans"]:
+            clipped = {c["selector"]: c for c in s["spacing"]["newlyClipped"]}
+            self.assertEqual(sorted(clipped), ["#method", "#question"], s["pass"])
+            self.assertTrue(all(c["clippedY"] > 1 for c in clipped.values()))
+            self.assertIn("textareas included", s["spacing"]["covers"])
 
 
 class RootRelative(unittest.TestCase):

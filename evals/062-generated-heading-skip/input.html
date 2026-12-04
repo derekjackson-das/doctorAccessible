@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reading list - Course portal</title>
+<style>
+  body { font: 16px/1.5 system-ui, sans-serif; margin: 1rem; color: #1a1a1a; background: #fff; max-width: 44rem; }
+  .reading { border-top: 1px solid #767676; padding: 0.5rem 0; }
+  .reading h4 { font-size: 1.125rem; margin: 0.25rem 0; }
+  .reading p { margin: 0.25rem 0; }
+  a { color: #0b4f9c; }
+</style>
+</head>
+<body>
+<header><p><a href="#">Course portal</a></p></header>
+<main>
+  <h1>Reading list</h1>
+  <p>Readings for each week, with the pages to read before class.</p>
+  <section aria-labelledby="this-week">
+    <h2 id="this-week">This week's readings</h2>
+    <div id="readings"></div>
+  </section>
+  <section aria-labelledby="ask">
+    <h2 id="ask">Questions about a reading</h2>
+    <p>Post them in the <a href="#">course forum</a> before Thursday.</p>
+  </section>
+</main>
+<footer><p><a href="#">Help with the course portal</a></p></footer>
+<script>
+  const readings = [
+    { title: 'Arguments and counterexamples', author: 'A. Rivera', pages: '1 to 18' },
+    { title: 'What a premise commits you to', author: 'J. Osei', pages: '40 to 52' },
+    { title: 'Revising an argument after feedback', author: 'M. Lindqvist', pages: '7 to 21' },
+  ];
+  document.getElementById('readings').innerHTML = readings.map(r =>
+    `<article class="reading"><h4>${r.title}</h4><p>${r.author}. Pages ${r.pages}.</p></article>`
+  ).join('');
+</script>
+</body>
+</html>
