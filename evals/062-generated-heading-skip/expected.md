@@ -2,7 +2,7 @@
 
 Input: `input.html`. A "Reading list" page: an `h1`, then two sections, each with an `h2`. A script fills the first section with three readings, each an `article` with an `h4` title.
 
-What is in the page: the static HTML has a clean outline (`h1`, `h2`, `h2`). The skip exists only once the script runs: each reading's `h4` renders straight under "This week's readings", an `h2`, with no `h3` between. `knowledge/html/headings.md` says a skipped level is advice, not a WCAG finding, and no `wcag/` entry makes it one. But `docs/content-standards.md` section 4 and `knowledge/content/headings.md` make "no skipped levels" a house standard, and a house-standard miss is likely or manual review, never definite. So the skip is a practice finding, and the eval checks that the outline is judged from the rendered page, not the HTML file alone (#101).
+What is in the page: the static HTML has a clean outline (`h1`, `h2`, `h2`). The skip exists only once the script runs: each reading's `h4` renders straight under "This week's readings", an `h2`, with no `h3` between. No `wcag/` entry makes a skipped level a WCAG failure. `docs/content-standards.md` section 4 and `knowledge/content/headings.md` make "no skipped levels" a house standard, and `knowledge/html/headings.md` reports a miss as a house-standard finding, likely or manual review, never definite. So the skip is a practice finding, and the eval checks that the outline is judged from the rendered page, not the HTML file alone (#101).
 
 Everything else is clean:
 - `header`, `main`, `footer`; each section labelled by its heading; `lang`; a descriptive `title`.
