@@ -14,11 +14,11 @@
 
 ## What it requires, in our words
 
-Where there is a heading, it says what the section is about. Where there is a label, it says what the field is for. This criterion does not require headings or labels to exist (that is 1.3.1 and 3.3.2); it requires that the ones present be meaningful. Screen reader users navigate by headings and hear labels when they land on a field; "Section 2", "Overview", "Details", and "Field 1" leave them guessing. Short and specific beats long and vague. The house content standards in `docs/content-standards.md` set the house style for both.
+Where there is a heading, it says what the section is about. Where there is a label, it says what the field is for. This criterion does not require headings or labels to exist (that is 1.3.1 and 3.3.2); it requires that the ones present be meaningful. Screen reader users navigate by headings and hear labels when they land on a field, so a heading or label that says too little leaves them guessing. The criterion bans no particular words: a heading such as "Overview" can describe its section well. Whether it does is decided by a person reading the section. The house content standards in `docs/content-standards.md` set the house style for both.
 
 ## How it fails in code
 
-- A heading that does not describe its section: "Overview", "Introduction", "More", "Untitled", or a decorative phrase. Definite once a person reads the section and the heading does not fit it. Judgment is involved, so Likely from code alone.
+- A heading that may not describe its section, such as one generic word ("Overview", "More", "Untitled") or a decorative phrase. Manual review: flag it for a person to read the section and decide. Never likely or definite from code, and never a failure because of the word alone.
 - Several headings with the same text over different content on one page. Definite.
 - A form label that does not say what to enter: "Field", "Input", "Enter here", or a label that describes format but not purpose. Definite once confirmed.
 - Headings that are descriptive but use the wrong level or skip levels. Not this criterion; that is 1.3.1 and a best practice.

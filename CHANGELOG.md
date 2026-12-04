@@ -6,6 +6,7 @@ Notable changes to Doctor Accessible, one section per release, newest first. Ver
 
 ## Unreleased
 
+- Heading wording: a heading that may not describe its section is flagged for manual review under SC 2.4.6, never likely or definite from code, and no word such as "Overview" is a failure or a house-standard miss on its own. `docs/content-standards.md` section 4, the 2.4.6 entry and `content/headings.md` change to match; eval 024 now expects manual review (#147).
 - View changes without a page load: new `patterns/view-changes.md` grades an unchanged title under 2.4.2 (likely from code, definite once observed) and focus lost when the control used is replaced under 2.4.3; focus left on a navigation link and broken history are manual review, as no criterion covers them. The verifier checks title, focus and history on every view change, `scan_states.js` prints each state's title and address, and `check.py` grades a clean eval. Evals 059 and 060 (#96).
 
 ## 0.2.0 (2026-12-02)

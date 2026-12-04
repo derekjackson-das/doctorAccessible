@@ -10,7 +10,7 @@
 
 ## Status and reporting
 
-A heading that does not describe its section can fail SC 2.4.6. Report it there at the confidence the 2.4.6 entry gives; whether a heading "describes" is often a judgment call. From the text alone the reviewer reports likely; the 2.4.6 entry makes it definite once a person confirms it. A heading that meets 2.4.6 but is weak, such as a bare topic word where a question or statement would serve better, misses the house standard and is likely or manual review, never definite. A project's `a11y-spec.md` may change the standard; the spec wins.
+A heading that may not describe its section is flagged for manual review under SC 2.4.6, at the confidence the 2.4.6 entry gives: a person reads the section and decides. What a heading says is the writer's call, so a review never fails a heading for its wording, and a bare topic word such as "Overview" is not a house-standard miss. A better heading can be offered as a suggestion. A project's `a11y-spec.md` may change the standard; the spec wins.
 
 ## What it is
 
@@ -18,9 +18,7 @@ The short labels over each section that let a reader see the page's outline and 
 
 ## Why it matters
 
-People skim headings to decide whether a page has what they came for, and screen reader users move by heading. A heading that says only "Overview" or "More" tells neither group anything.
-
-**A conflict between sources.** Digital.gov warns that topic headings such as "General", "Application", and "Scope" can be too vague to help, but it still allows topic headings, and its own guide uses "Overview" as one. The house standard is stricter: "Overview", "Introduction", and "More" are not headings. Following principle 13, the stricter reading applies.
+People skim headings to decide whether a page has what they came for, and screen reader users move by heading. Digital.gov warns that topic headings such as "General", "Application", and "Scope" can be too vague to help, but it still allows them, and its own guide uses "Overview" as one.
 
 ## How to do it
 
