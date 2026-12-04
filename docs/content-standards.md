@@ -31,7 +31,7 @@ Front-load. The first sentence of a page or section carries its point. One idea 
 
 ## 4. Headings
 
-Every heading describes the section under it, so a reader skimming headings alone can tell what the page covers and where to go. One `h1` per page that says what the page is. No skipped levels. "Overview", "Introduction", and "More" are not headings; "How to apply", "What the fee covers", and "Deadlines for spring term" are.
+Every heading describes the section under it, so a reader skimming headings alone can tell what the page covers and where to go. One `h1` per page that says what the page is. No skipped levels. Whether a heading describes its section is the writer's call, checked by a person reading the section; review tools flag a heading for that check, never fail it.
 
 - Source: WCAG 2.2 SC 2.4.6 Headings and Labels (Level AA), tier 1: `knowledge/wcag/sc-2.4.6-headings-and-labels.md`.
 - Source: WCAG 2.2 SC 2.4.2 Page Titled (Level A), tier 1: `knowledge/wcag/sc-2.4.2-page-titled.md`.
