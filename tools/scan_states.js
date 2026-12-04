@@ -20,7 +20,8 @@
 //   focus    where focus is after the state's steps, the last element that had it, and
 //            where one Tab press then lands (the press moves focus, so it runs last);
 //   spacing  applies the four SC 1.4.12 text-spacing values and lists elements in the
-//            region whose text is clipped by overflow hidden or clip that was not before.
+//            region whose text is clipped by overflow hidden or clip that was not before,
+//            textareas included (their text is their value, which innerText does not hold).
 //
 // A local file is opened over file://, where a root-relative path (/static/app.css) points
 // at the root of the disk. Stylesheets and scripts that fail to load that way are listed
@@ -171,7 +172,9 @@ async function measureSpacing(page, region, outBase) {
     if (!root) return [];
     const found = [];
     for (const e of [root, ...root.querySelectorAll('*')]) {
-      if (!e.getClientRects().length || !(e.innerText || '').trim()) continue;
+      // A textarea's text is its value; innerText holds only the markup's default text.
+      const textOf = e.tagName === 'TEXTAREA' ? e.value : e.innerText;
+      if (!e.getClientRects().length || !(textOf || '').trim()) continue;
       const cs = getComputedStyle(e);
       const hides = v => v === 'hidden' || v === 'clip';
       const y = hides(cs.overflowY) ? e.scrollHeight - e.clientHeight : 0;
@@ -186,8 +189,13 @@ async function measureSpacing(page, region, outBase) {
   const after = await clipped();
   await page.screenshot({ path: `${outBase}__spacing.png`, fullPage: true });
   await style.evaluate(n => n.remove());
-  const seen = new Set(before.map(c => c.selector));
-  return { values: 'line-height 1.5, letter-spacing 0.12em, word-spacing 0.16em, paragraph margin-bottom 2em', newlyClipped: after.filter(c => !seen.has(c.selector)), clippedBefore: before };
+  // Newly clipped, or clipped by more than before: a box already short by a pixel or two
+  // must still be reported when the spacing hides lines in it.
+  const was = new Map(before.map(c => [c.selector, c]));
+  const worse = c => { const w = was.get(c.selector); return !w || c.clippedY > w.clippedY + 1 || c.clippedX > w.clippedX + 1; };
+  return { values: 'line-height 1.5, letter-spacing 0.12em, word-spacing 0.16em, paragraph margin-bottom 2em',
+    covers: 'text cut off by overflow hidden or clip, textareas included; not overlapping text',
+    newlyClipped: after.filter(worse).map(c => ({ ...c, clippedBefore: was.get(c.selector) ? { y: was.get(c.selector).clippedY, x: was.get(c.selector).clippedX } : null })), clippedBefore: before };
 }
 
 // --root: a static server for the site's folder, on 127.0.0.1 and a free port.
@@ -367,7 +375,8 @@ async function retryContrast(page, res) {
     }
     if (r.spacing) {
       console.log(`    SPACING applied (${r.spacing.values}): ${r.spacing.newlyClipped.length} element(s) newly clipped`);
-      for (const c of r.spacing.newlyClipped) console.log(`      ${c.tag} ${c.selector} "${c.text}": ${c.clippedY}px hidden vertically, ${c.clippedX}px horizontally (height ${c.height}, overflow ${c.overflow})`);
+      console.log(`      covers: ${r.spacing.covers}`);
+      for (const c of r.spacing.newlyClipped) console.log(`      ${c.tag} ${c.selector} "${c.text}": ${c.clippedY}px hidden vertically, ${c.clippedX}px horizontally (height ${c.height}, overflow ${c.overflow})${c.clippedBefore ? `; before spacing ${c.clippedBefore.y}px and ${c.clippedBefore.x}px` : ''}`);
       if (r.spacing.clippedBefore.length) console.log(`      ${r.spacing.clippedBefore.length} element(s) already clipped before spacing: ${r.spacing.clippedBefore.map(c => c.selector).join(', ')}`);
     }
     for (const v of r.violations) {

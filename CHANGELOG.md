@@ -6,6 +6,7 @@ Notable changes to Doctor Accessible, one section per release, newest first. Ver
 
 ## Unreleased
 
+- No pass beyond what was checked: the verifier adds a Coverage section listing states it did not reach and why, does not sign in, judges script-built markup where it renders, treats a measurement that finds nothing as a pass only within its `covers` line, and reads an unfilled template spec as no spec. `scan_states.js` measures textareas under text spacing, reports boxes clipped more than before, and prints what each measurement covers. A skipped heading level is a house-standard finding, likely or manual review. Evals 061, 062 and 063 (#143, #101).
 - Heading wording: a heading that may not describe its section is flagged for manual review under SC 2.4.6, never likely or definite from code, and no word such as "Overview" is a failure or a house-standard miss on its own. `docs/content-standards.md` section 4, the 2.4.6 entry and `content/headings.md` change to match; eval 024 now expects manual review (#147).
 - View changes without a page load: new `patterns/view-changes.md` grades an unchanged title under 2.4.2 (likely from code, definite once observed) and focus lost when the control used is replaced under 2.4.3; focus left on a navigation link and broken history are manual review, as no criterion covers them. The verifier checks title, focus and history on every view change, `scan_states.js` prints each state's title and address, and `check.py` grades a clean eval. Evals 059 and 060 (#96).
 

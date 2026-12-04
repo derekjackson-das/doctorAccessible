@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project proposal - Course portal</title>
+<style>
+  body { font: 16px/1.5 system-ui, sans-serif; margin: 1rem; color: #1a1a1a; background: #fff; max-width: 40rem; }
+  label { display: block; font-weight: 600; margin: 1rem 0 0.25rem; }
+  textarea { display: block; width: 100%; box-sizing: border-box; font: inherit; line-height: 1.4; padding: 0.5rem; border: 1px solid #767676; resize: none; }
+  .hint { margin: 0.25rem 0 0; color: #4a4a4a; }
+  button { font: inherit; margin-top: 1rem; padding: 0.5rem 1rem; border: 1px solid #1a1a1a; background: #fff; color: #1a1a1a; }
+  a { color: #0b4f9c; }
+</style>
+</head>
+<body>
+<header><p><a href="#">Course portal</a></p></header>
+<main>
+  <h1>Project proposal</h1>
+  <p id="restored">Your saved draft has been restored.</p>
+  <form>
+    <label for="question">Your research question</label>
+    <textarea id="question" name="question" rows="1" aria-describedby="question-hint"></textarea>
+    <p class="hint" id="question-hint">One or two sentences.</p>
+    <label for="method">How you will answer it</label>
+    <textarea id="method" name="method" rows="1"></textarea>
+    <button type="submit">Save proposal</button>
+  </form>
+</main>
+<footer><p><a href="#">Help with proposals</a></p></footer>
+<script>
+  // Grow each field to fit its text, with no scroll bar. Runs on load and on input.
+  function fit(field) {
+    field.style.height = 'auto';
+    field.style.height = (field.scrollHeight + 2) + 'px'; // plus the 1px top and bottom border
+    field.style.overflowY = 'hidden';
+  }
+  // A draft saved earlier in the session, restored into the fields.
+  const draft = {
+    question: 'Does writing a counterexample before asking for feedback change how students revise an argument?',
+    method: 'Compare two sections over four weeks: one writes counterexamples first, one asks for feedback first. Code each revision for changes to the premises.',
+  };
+  for (const [name, value] of Object.entries(draft)) document.getElementById(name).value = value;
+  document.querySelectorAll('textarea').forEach(field => {
+    fit(field);
+    field.addEventListener('input', () => fit(field));
+  });
+</script>
+</body>
+</html>

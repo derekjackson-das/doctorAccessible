@@ -29,8 +29,9 @@ Some people with dyslexia or low vision read far better with more space between 
 
 ## How it fails in code
 
-- Text clipped, truncated, or overlapping other text after the four spacing values are applied. Definite once observed. F104. A measurement counts as observed: `tools/scan_states.js` with `measure: ['spacing']` applies the four values and lists each element whose text is newly cut off by `overflow: hidden` or `clip`, with the pixels hidden, and saves a screenshot. It does not detect overlap; that stays a visual check.
+- Text clipped, truncated, or overlapping other text after the four spacing values are applied. Definite once observed. F104. A measurement counts as observed: `tools/scan_states.js` with `measure: ['spacing']` applies the four values and lists each element whose text is newly cut off by `overflow: hidden` or `clip`, textareas included, with the pixels hidden, and saves a screenshot. It does not detect overlap; that stays a visual check. A clean measurement covers only what the tool's `covers` line names; it is not a pass on overlap.
 - Text containers with fixed heights in pixels and `overflow: hidden`. Likely from code; confirm by applying the spacing.
+- A `textarea` that a script sizes to fit its text, in pixels, with `overflow-y: hidden` so no scroll bar shows. The spaced text no longer fits and the extra lines are hidden until the person types again. Likely from code; definite once measured, as for any clipped text.
 - Line height, letter spacing, or word spacing set in an element's `style` attribute. Likely; it resists user overrides.
 - Buttons or navigation items whose text wraps out of the control when spaced. Definite once observed.
 
