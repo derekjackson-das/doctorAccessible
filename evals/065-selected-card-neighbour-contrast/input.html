@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Choose a project topic - HIST 120</title>
+<style>
+  body { font: 16px/1.5 system-ui, sans-serif; margin: 1rem; color: #e8e8e8; background: #121212; }
+  a { color: #8ab4f8; }
+  .layout { display: grid; grid-template-columns: minmax(12rem, 1fr) 2fr; gap: 2rem; }
+  @media (max-width: 40rem) { .layout { grid-template-columns: 1fr; } }
+  .topics { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.75rem; }
+  .topic { display: block; width: 100%; text-align: left; font: inherit; color: #e8e8e8;
+           background: #1e1e1e; border: 2px solid #66707f; border-radius: 6px; padding: 0.75rem; cursor: pointer; }
+  .topic .size { display: block; font-size: 0.875rem; }
+  .topic[aria-current="true"] { border-color: #8ab4f8; }
+  .topic:focus-visible { outline: 3px solid #ffd166; outline-offset: 2px; }
+</style>
+</head>
+<body>
+<header><p><a href="#">HIST 120</a></p></header>
+<main>
+  <h1>Choose a project topic</h1>
+  <p>Pick one topic for your group project. Its outline shows beside the list.</p>
+  <div class="layout">
+    <ul class="topics">
+      <li><button type="button" class="topic" data-id="1" aria-current="true">Trade routes <span class="size">Groups of 3</span></button></li>
+      <li><button type="button" class="topic" data-id="2">Printing and news <span class="size">Groups of 2 or 3</span></button></li>
+      <li><button type="button" class="topic" data-id="3">Plague and cities <span class="size">Groups of 3 or 4</span></button></li>
+    </ul>
+    <section aria-labelledby="outline-heading">
+      <h2 id="outline-heading">Trade routes</h2>
+      <p id="outline"></p>
+      <p><a href="#">Sign up for this topic</a></p>
+    </section>
+  </div>
+</main>
+<footer><p><a href="#">Help with group projects</a></p></footer>
+<script>
+  const outlines = {
+    1: 'How goods, people, and ideas moved between the Mediterranean and the Indian Ocean.',
+    2: 'How the printing press changed who could read the news, and what they read.',
+    3: 'How outbreaks reshaped city life, from quarantine rules to housing.'
+  };
+  const heading = document.getElementById('outline-heading');
+  const outline = document.getElementById('outline');
+  function show(button) {
+    document.querySelectorAll('.topic').forEach(function (b) { b.removeAttribute('aria-current'); });
+    button.setAttribute('aria-current', 'true');
+    heading.textContent = button.firstChild.textContent.trim();
+    outline.textContent = outlines[button.dataset.id];
+  }
+  document.querySelectorAll('.topic').forEach(function (button) {
+    button.addEventListener('click', function () { show(button); });
+  });
+  show(document.querySelector('.topic[aria-current="true"]'));
+</script>
+</body>
+</html>
