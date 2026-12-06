@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HIST 120 home - Course reader</title>
+<style>
+  body { font: 16px/1.5 system-ui, sans-serif; margin: 1rem; color: #1a1a1a; background: #fff; }
+  a { color: #0b4f9c; }
+  .feed { max-height: 14rem; overflow: auto; margin: 0 0 1rem; padding: 0.5rem 0.75rem; border: 1px solid #767676; background: #f4f4f4; }
+  .feed article { margin: 0 0 0.75rem; }
+  .feed h3 { font-size: 1rem; margin: 0; }
+  .feed p { margin: 0; }
+</style>
+</head>
+<body>
+<header><p><a href="#">Course reader</a></p></header>
+<main>
+  <h1>HIST 120 home</h1>
+  <p>Readings, deadlines, and news from the teaching team.</p>
+  <h2 id="news-heading">Announcements</h2>
+  <div class="feed" id="feed"></div>
+  <p><a href="#">All announcements</a></p>
+  <h2>This week</h2>
+  <ul>
+    <li><a href="#">Reading list</a></li>
+    <li><a href="#">Assignment 3, due Friday</a></li>
+  </ul>
+</main>
+<footer><p><a href="#">Help with the course reader</a></p></footer>
+<script>
+  // Announcements come from the teaching team's feed, newest first. Sample data for this page.
+  const announcements = [
+    { title: 'Room change on Wednesday', body: 'Lecture moves to Sever Hall 113 this week.' },
+    { title: 'Assignment 3 is open', body: 'Submit by Friday at 5 pm.' }
+  ];
+  document.getElementById('feed').innerHTML = announcements.map(function (a) {
+    return '<article><h3>' + a.title + '</h3><p>' + a.body + '</p></article>';
+  }).join('');
+</script>
+</body>
+</html>
