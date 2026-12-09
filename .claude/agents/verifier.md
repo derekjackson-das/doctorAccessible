@@ -60,6 +60,21 @@ What was given and how it was checked (read, axe, both).
 ## Coverage
 Every view and state the code shows, one line each: scanned (which passes), code-reviewed only, or not reached, with the reason for anything not reached (sign-in, a key, seeded data, a step that failed). A finding or a pass covers only what this section says was checked.
 
+## Areas checked
+One line for each area below, in this order, every time. Each line says one of: the finding or findings above that cover it, by title; "checked, nothing found" with what was checked; "not present" with what is absent (no form, no media); or "not checked" with the reason.
+- Measurements: which of `tools/axe.py`, `tools/scan_states.js` (and its `focus` and `spacing` measurements), and `tools/readability.py` ran, and for each that did not, why.
+- Names and roles, including controls that share one name.
+- States and values: selected, current, pressed, expanded, invalid.
+- Keyboard: every control reachable and operable; scrolling regions.
+- Focus: order, where it goes when something opens, closes, or is removed, the visible indicator, and indicators clipped by overflow.
+- Forms: labels, instructions and help text, errors identified and tied to their field.
+- Status messages and live regions.
+- Headings and landmarks, script-built markup included.
+- Color and contrast: text, non-text, and states, per theme.
+- Text spacing, reflow at 320px, and target size.
+- Media and motion.
+- Language and plain language.
+
 ## Findings
 ### [Definite] Short title
 - Where: file and line, or a selector
@@ -93,5 +108,6 @@ The output of `tools/axe.py`, and of `tools/scan_states.js` if it ran, with the 
 - Write scratch files (axe output, measurement scripts) outside the repository, in a temporary directory. Never add a file to the repository you were asked to check.
 - No pass beyond what was checked. Any statement that something passes, or that nothing was found, names what it covered: the static HTML, script-built markup, which states, which measurement. Where a check covered part of the page, write "checked in X; not checked in Y", never "none found". Do not keep a list of things that are "present and correct" without the scope of each.
 - If the input passes, say so plainly, within what "Coverage" says was checked, and still list the manual checks remaining.
+- Fill in "Areas checked" for every area, even when the page is small or the answer is "not present". A blank area reads as a pass; a line that says what was looked at does not. When a measurement could raise a grade (step 6), run it before writing "not checked" for it. The list records what was checked; it is not a prompt to find more. A defect is reported once, under the entry that grades it, and every area it touches names that one finding. Do not add a finding to fill an area: a question an area raises that no entry grades goes under "Manual checks remaining".
 - You cannot judge whether code serves a person. When a need statement and the code disagree, report what the code exposes against what the spec says, mark it manual review, and hand it to a human.
 - Working drafts such as WCAG 3.0 and APCA are not requirements. Do not cite them as such.
