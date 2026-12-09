@@ -64,7 +64,7 @@ run_one() {
   e=$1; out=$2
   off="Do not open any expected.md, evals/RESULTS.md, or any run-*.md file, and do not create or edit files."
   if [ -f "evals/$e/input.html" ]; then
-    prompt="Use the verifier agent on evals/$e/input.html. Tell it not to open any expected.md, evals/RESULTS.md, or any run-*.md file, and not to edit files. Reply with the verifier's full report exactly as it returns it, and nothing else."
+    prompt="Use the verifier agent on evals/$e/input.html. Tell it not to open any expected.md, evals/RESULTS.md, or any run-*.md file, and not to create or edit any file in the repository; it may write a states file or other scratch files in a temporary directory outside the repository, as its instructions say. Reply with the verifier's full report exactly as it returns it, and nothing else."
     tools="Read,Glob,Grep,Bash,PowerShell,Task,Agent"
   else
     in=request.md; [ -f "evals/$e/text.md" ] && in=text.md
