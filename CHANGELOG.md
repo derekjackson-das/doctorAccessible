@@ -4,7 +4,7 @@ Notable changes to Doctor Accessible, one section per release, newest first. Ver
 
 > **Doctor Accessible is a demo and prototype.** It is shared so others can see how it was built and learn from it. Do not use it on live code or in real development work.
 
-## Unreleased
+## 0.3.0 (2026-12-09)
 
 - Coverage checklist: every verifier report ends with "Areas checked", twelve fixed areas each answered with a finding, "checked, nothing found", "not present", or "not checked" and why. The list records what was checked and is not a prompt to find more. Baselines and blind comparisons run the verifier twice and merge the findings. On the page evals run twice, evals that differed between runs fell from 8 to 2 (`evals/variance-2026-12-07.md`). Eval pages 001 and 061 fixed for a reflow overflow and a hint after its field (#146).
 - `evals/run.sh`: the page-eval prompt lets the verifier write a states file and other scratch files in a temporary directory outside the repository, which some runs had read as forbidden, leaving a finding at likely that a measurement would make definite (#153).
