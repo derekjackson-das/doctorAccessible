@@ -215,3 +215,15 @@ Any one of these is a reason to look again, under principle 1.
 **How it is reported.** Text below the recommendation is manual review under `knowledge/design/text-size.md`. It is never a WCAG finding and never definite. A project that sets its own minimum in `a11y-spec.md` replaces this one, and text below the project's minimum is then a spec deviation.
 
 **Rejected:** giving no number (it leaves every team to guess); a house standard in `docs/content-standards.md`, which would be graded likely (that file covers words, and a size choice is a design default); a floor in `px` (it does not follow the reader's settings).
+
+## 2026-12-07: a fixed coverage checklist, and two runs for comparisons
+
+**The choice: every verifier report ends its coverage with "Areas checked", a fixed list of twelve areas, each answered with a finding, "checked, nothing found" and what was checked, "not present", or "not checked" and why. Baselines and blind comparisons run the verifier twice on the same target and merge the findings, marking any that appear in only one run.** (#146, option 3)
+
+**Why.** Two blind runs on the same app on 2026-12-03 reported different things with no change in reach: the verifier chose what to say, and chose differently. A single run is not a measurement of the tool, and a comparison scored on one run mixes tool changes with that variance. A fixed list makes an area the verifier skipped visible as a line, not as silence. The first item, measurements, is there because the 2026-12-05 baseline showed the clearest graded difference was a run that did not measure focus and so stayed at likely where the other reached definite (`evals/variance-2026-12-07.md`).
+
+**Measured.** On the 48 page evals run twice, the evals with a finding in only one run fell from 8 to 2, and the definite or likely findings in only one run stayed at one (`evals/variance-2026-12-07.md`). A first version of the rule raised the graded differences from 1 to 4, because an open list invites a finding in every area. The rule now says the list records what was checked, a defect is reported once, and a question no entry grades goes under "Manual checks remaining".
+
+**What it costs.** The checklist adds a dozen lines to every report and no runs. Two runs double the cost of a baseline or comparison only; everyday verification stays one run.
+
+**Rejected:** two runs for every check (twice the tokens for every developer, every time); the checklist alone (it shows skipped areas but cannot measure variance, which comparisons need); a longer list per WCAG criterion (fifty-five lines would be skimmed, and the entries already carry the detail).
