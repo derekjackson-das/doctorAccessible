@@ -227,3 +227,21 @@ Any one of these is a reason to look again, under principle 1.
 **What it costs.** The checklist adds a dozen lines to every report and no runs. Two runs double the cost of a baseline or comparison only; everyday verification stays one run.
 
 **Rejected:** two runs for every check (twice the tokens for every developer, every time); the checklist alone (it shows skipped areas but cannot measure variance, which comparisons need); a longer list per WCAG criterion (fifty-five lines would be skimmed, and the entries already carry the detail).
+
+## 2026-12-10: run the evals a change touches; full suites before a release
+
+**The choice: a pull request runs the evals it touches, not every eval. That means:**
+- **the new evals;**
+- **evals whose `expected.md` cites a changed entry, skill, or rule;**
+- **evals that failed in the last run of that area.**
+
+**The full page and skill suites run only when asked, or as the pre-release check before a release is tagged.**
+
+**Why.** Each eval is a full verifier or skill session, so a run of all 48 page evals is the most expensive thing this project does. On 2026-12-08, verifier sessions were 41% of the maintainer's usage, most of it from full runs on pull requests that changed one rule. A run of the touched evals tests the change. The pre-release run catches what a change breaks elsewhere, before anything is tagged.
+
+**What it costs.** A change can break an eval outside its touched set, and that goes unseen until the next pre-release run. A release can then be held up by a failure from several pull requests back. That cost is accepted: releases are where a fixed point is promised, so they are where the whole suite runs.
+
+**Rejected:**
+- every eval on every pull request: the current cost;
+- a cheaper model for the verifier, which passed 45 of 48 against 47 and 48 on 2026-12-08, failing on reporting a defect once and on grade ceilings;
+- no full run at all, which would leave nothing to catch a change that breaks an eval it did not touch.
